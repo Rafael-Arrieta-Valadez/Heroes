@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios y Amenidades</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; color: #333; margin: 0; padding: 0; background-color: #fdfbf7; }
+
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .text-gold { color: #a68b5b; }
+        .bg-gold { background-color: #a68b5b; }
+        .bg-dark { background-color: #0a1a2a; }
+
+        /* --- NAVBAR UNIFICADO --- */
+        .navbar-transparent { background-color: transparent; padding-top: 20px; padding-bottom: 20px; transition: all 0.4s ease; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .navbar-scrolled { background-color: rgba(255, 255, 255, 0.98); padding-top: 10px; padding-bottom: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        
+        .nav-link { text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; position: relative; color: white; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: #a68b5b; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: #a68b5b !important; }
+
+        /* --- ANIMACIÓN DE LA HAMBURGUESA --- */
+        .hamburger-btn {
+            width: 30px; height: 24px; position: relative; background: none; border: none; cursor: pointer; padding: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 60;
+        }
+        .hamburger-line {
+            display: block; width: 100%; height: 3px; background-color: #1f2937; border-radius: 2px; transition: all 0.3s ease-in-out; transform-origin: center;
+        }
+
+        /* Estado Abierto */
+        .hamburger-btn.open .line-1 { transform: translateY(10.5px) rotate(45deg); }
+        .hamburger-btn.open .line-2 { opacity: 0; transform: translateX(-20px); }
+        .hamburger-btn.open .line-3 { transform: translateY(-10.5px) rotate(-45deg); }
+
+        /* AJUSTE RESPONSIVE: Cambiado de 1150px a 1024px para que se vea bien en Laptops */
+        @media (min-width: 1024px) {
+            #desktop-nav { display: flex; }
+            #mobile-nav-controls { display: none; }
+            .navbar-scrolled .nav-link { color: #333; }
+            .navbar-scrolled .nav-link.active { color: #a68b5b; }
+        }
+        @media (max-width: 1023px) {
+            #desktop-nav { display: none; }
+            #mobile-nav-controls { display: flex; }
+            #main-navbar { background-color: white !important; padding: 10px 20px !important; box-shadow: 0 2px 10px rgba(0,0,0,0.05); height: 70px; display: flex; align-items: center; border-bottom: none; }
+            .nav-link { color: #333 !important; font-size: 1rem; margin-bottom: 10px; }
+            .logo-text { color: #333 !important; }
+        }
+
+        /* --- HERO SECTION --- */
+        .services-hero {
+            height: 60vh; position: relative; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; background-color: #000;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; opacity: 0.7; transition: transform 0.5s ease-out;
+        }
+        .bg-serv-desktop { background-image: url('https://images.unsplash.com/photo-1561501878-aabd62634533?q=80&w=2070&auto=format&fit=crop'); }
+        
+        @media (max-width: 768px) {
+            .services-hero { height: 50vh; margin-top: 60px; }
+            .bg-serv-desktop { 
+                background-image: url('https://images.unsplash.com/photo-1571896349842-6e53ce41be33?q=80&w=1888&auto=format&fit=crop') !important;
+                background-attachment: fixed !important; background-position: center center; background-size: cover;
+            }
+        }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)); }
+
+        /* --- DISEÑO TARJETAS AMENIDADES --- */
+        .amenity-item {
+            text-align: center; padding: 2rem 1rem; background: white;
+            border: 1px solid #e5e7eb; border-radius: 20px;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+            height: 100%; transition: all 0.3s ease;
+        }
+        .amenity-item:hover { border-color: #a68b5b; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .amenity-icon { font-size: 3rem; color: #a68b5b; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; height: 60px; }
+        .amenity-title {
+            font-family: 'Playfair Display', serif; font-weight: 700; color: #1a1a1a;
+            text-transform: uppercase; margin-bottom: 0.5rem; font-size: 0.9rem; letter-spacing: 0.5px; line-height: 1.2;
+        }
+
+        /* SERVICIOS PREMIUM */
+        .service-card {
+            display: flex; flex-direction: column; background: white; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .service-img { height: 250px; object-fit: cover; width: 100%; }
+        .service-content { padding: 2rem; }
+        
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="fixed w-full z-50 top-0 left-0 transition-all duration-300 navbar-transparent" id="main-navbar">
+        <div class="max-w-[1800px] mx-auto px-6 w-full flex justify-between items-center h-full">
+            
+            <div id="desktop-nav" class="w-full justify-center items-center">
+                <nav class="flex space-x-8">
+                    <a href="index.html" class="nav-link transition">Inicio</a>
+                    <a href="habitaciones.html" class="nav-link transition">Habitaciones</a>
+                    <a href="restaurante.html" class="nav-link transition">Restaurante "Dharma"</a>
+                    <a href="#" class="nav-link active transition font-bold">Servicios / Amenidades</a>
+                    <a href="galeria.html" class="nav-link transition">Galería</a>
+                    <a href="experiencias.html" class="nav-link transition">Experiencias / Actividades</a>
+                    <a href="#" onclick="irALittleHotelier()" class="nav-link transition">Reservaciones</a>
+                    <a href="contacto.html" class="nav-link transition">Contacto / Ubicación</a>
+                </nav>
+            </div>
+
+            <div id="mobile-nav-controls" class="w-full justify-between items-center h-full">
+                 <div class="md:hidden w-8"></div> 
+                <div class="text-center">
+                    <span class="text-[0.6rem] tracking-[0.3em] uppercase text-gray-500 font-bold block leading-tight logo-text">Hotel</span>
+                    <a href="index.html" class="text-2xl font-serif text-gray-800 tracking-wide logo-text">BAMBUVILLAS</a>
+                </div>
+
+                <button id="hamburger-btn" onclick="toggleMenu()" class="hamburger-btn focus:outline-none logo-text">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="hidden bg-white absolute top-full left-0 w-full shadow-lg flex flex-col justify-center items-center py-10 z-40" id="mobile-menu">
+            <a href="index.html" class="nav-link text-lg mb-4 text-gray-800">Inicio</a>
+            <a href="habitaciones.html" class="nav-link text-lg mb-4 text-gray-800">Habitaciones</a>
+            <a href="restaurante.html" class="nav-link text-lg mb-4 text-gray-800">Restaurante</a>
+            <a href="#" class="nav-link text-lg mb-4 text-gold font-bold">Servicios</a>
+            <a href="experiencias.html" class="nav-link text-lg mb-4 text-gray-800">Experiencias</a>
+            <a href="contacto.html" class="nav-link text-lg mb-4 text-gray-800">Contacto</a>
+        </div>
+    </header>
+
+    <section class="services-hero">
+        <div class="hero-bg bg-serv-desktop" id="hero-bg-element"></div>
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl" id="hero-content">
+            <span class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-4 block font-bold">Armonia Absoluta</span>
+            <h1 class="text-4xl md:text-6xl text-white font-serif mb-6 leading-tight drop-shadow-xl">Servicios & Amenidades</h1>
+            <p class="text-white/90 text-sm md:text-lg font-light max-w-xl mx-auto leading-relaxed">
+                Cada detalle ha sido pensado para la meditación y el descanso profundo con arquitectura de bambú y confort ecológico que se integran de manera orgánica con la naturaleza.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.2em] uppercase font-bold">Lo Esencial</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-dark mt-3"> Nuestras Comodidades </h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-parking"></i></div><h3 class="amenity-title">Estacionamiento</h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-wifi"></i></div><h3 class="amenity-title">Wi-Fi<br>Starlink</h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-swimming-pool"></i></div><h3 class="amenity-title">Piscina<br></h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-shield-alt"></i></div><h3 class="amenity-title">Seguridad<br>24 Horas</h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-igloo"></i></div><h3 class="amenity-title">Salon Usos<br>Multiples</h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-broom"></i></div><h3 class="amenity-title">Limpieza<br>Diaria</h3></div>
+                
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-suitcase"></i></div><h3 class="amenity-title">Resguardo de<br>Equipaje</h3></div>
+                
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-tshirt"></i></div><h3 class="amenity-title">Servicio de<br>Lavandería</h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-cocktail"></i></div><h3 class="amenity-title">Mini<br>Bar</h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-fan"></i></div><h3 class="amenity-title">Ventilador de <br>Techo</h3></div>
+                <div class="amenity-item"><div class="amenity-icon"><i class="fas fa-mug-hot"></i></div><h3 class="amenity-title">Cafetera<br></h3></div>
+                
+                <div class="amenity-item">
+                    <div class="amenity-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                            <path d="M128 176a128 128 0 0 1 128-128h80a48 48 0 0 1 48 48v224a48 48 0 0 1-48 48h-16.76c-3.15 15.65-9.25 30.68-18.23 44.15L273.6 459.6a48 48 0 0 1-66.52-66.52l22.67-22.67c-17.73-10.13-33.17-23.75-44.59-40.41H128a128 128 0 0 1 0-256zm208 0h-80a80 80 0 0 0-80 80 80 80 0 0 0 80 80h80V176z"/>
+                        </svg>
+                    </div>
+                    <h3 class="amenity-title">Secadora de<br>Pelo</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#fdfbf7]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.2em] uppercase font-bold">Exclusividad</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-dark mt-3">Servicios Premium</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto mt-4 font-light text-sm">Haga clic en cada servicio para ver el menú detallado de opciones disponibles.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="service-card cursor-pointer group" onclick="openServiceModal('masaje')">
+                    <div class="overflow-hidden h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop" 
+                             class="service-img group-hover:scale-110 transition-transform duration-500" alt="Masaje Holistico">
+                    </div>
+                    <div class="service-content relative">
+                        <h3 class="text-xl font-serif text-dark mb-3">Masaje Holístico</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-light">Relajación profunda con aceites esenciales y técnicas ancestrales.</p>
+                        <span class="text-gold text-xs font-bold uppercase tracking-wider border-b border-[#a68b5b] pb-1">Ver Menú de Masajes</span>
+                    </div>
+                </div>
+
+                <div class="service-card cursor-pointer group" onclick="openServiceModal('traslado')">
+                    <div class="overflow-hidden h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop" 
+                             class="service-img group-hover:scale-110 transition-transform duration-500" alt="Traslado">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="text-xl font-serif text-dark mb-3">Traslado Privado</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-light">Coordinamos su llegada y salida con total comodidad y seguridad.</p>
+                        <span class="text-gold text-xs font-bold uppercase tracking-wider border-b border-[#a68b5b] pb-1">Ver Opciones de Transporte</span>
+                    </div>
+                </div>
+
+                <div class="service-card cursor-pointer group" onclick="openServiceModal('eventos')">
+                    <div class="overflow-hidden h-[250px]">
+                        <img src="https://cdn0.matrimonio.com.pe/vendor/4076/3_2/960/jpg/cater-mesa-novios-5_11_114067.jpeg" 
+                             class="service-img group-hover:scale-110 transition-transform duration-500" alt="Eventos Privados">
+                    </div>
+                    <div class="service-content">
+                        <h3 class="text-xl font-serif text-dark mb-3">Eventos Especiales</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-light">El escenario perfecto para bodas, retiros y celebraciones únicas.</p>
+                        <span class="text-gold text-xs font-bold uppercase tracking-wider border-b border-[#a68b5b] pb-1">Ver Tipos de Eventos</span>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="contacto.html" class="inline-block border border-dark text-dark px-10 py-3 uppercase tracking-[0.2em] text-xs hover:bg-dark hover:text-white transition duration-300">Solicitar Cotización Personalizada</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="services-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeServiceModal()"></div>
+        
+        <div class="relative flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl transform transition-all scale-100 relative overflow-hidden">
+                
+                <button onclick="closeServiceModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 focus:outline-none z-10 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                <div class="h-40 w-full relative">
+                    <img id="modal-image" src="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+                        <h3 id="modal-title" class="text-3xl text-white font-serif">Título del Servicio</h3>
+                    </div>
+                </div>
+
+                <div class="p-8">
+                    <p id="modal-desc" class="text-gray-600 mb-6 font-light">Descripción general...</p>
+                    
+                    <div class="space-y-4" id="modal-list">
+                        </div>
+
+                    <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                        <a href="contacto.html" class="bg-[#a68b5b] text-white px-8 py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-[#8c734b] transition">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de los servicios
+        const servicesData = {
+            masaje: {
+                title: "Menú de Bienestar",
+                image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop",
+                desc: "Nuestros terapeutas certificados utilizan productos orgánicos locales. Elija su experiencia ideal:",
+                options: [
+                    { name: "Masaje Relajante (60 min)", detail: "Suaves movimientos para eliminar estrés." },
+                    { name: "Tejido Profundo (60 min)", detail: "Ideal para liberar tensión muscular acumulada." },
+                    { name: "Piedras Calientes (90 min)", detail: "Terapia geotermal para equilibrio energético." },
+                    { name: "Reflexología (45 min)", detail: "Estimulación de puntos clave en pies y manos." }
+                ]
+            },
+            traslado: {
+                title: "Opciones de Movilidad",
+                image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop",
+                desc: "Olvídese del estrés del viaje. Nosotros nos encargamos de la logística.",
+                options: [
+                    { name: "Central - Hotel (Redondo)", detail: "Bienvenida personalizada con bebidas frías." },
+                    { name: "Chofer Privado (Por día)", detail: "Disponibilidad de 12 horas para moverse a su ritmo." },
+                    { name: "Traslado a Zonas Arqueológicas", detail: "Viaje cómodo a las ruinas y cenotes cercanos." },
+                   
+                ]
+            },
+            eventos: {
+                title: "Celebraciones & Grupos",
+                image: "https://cdn0.matrimonio.com.pe/vendor/4076/3_2/960/jpg/cater-mesa-novios-5_11_114067.jpeg",
+                desc: "Diseñamos experiencias memorables en armonía con la selva.",
+                options: [
+                    { name: "Bodas Íntimas", detail: "Ceremonias simbólicas o civiles en nuestros jardines." },
+                    { name: "Retiros de Yoga", detail: "Uso exclusivo del shala y menús veganos personalizados." },
+                    { name: "Cenas Románticas", detail: "Montaje privado a la luz de las velas bajo las estrellas." },
+                    { name: "Reuniones Corporativas", detail: "Espacios inspiradores para brainstorming y conexión." }
+                ]
+            }
+        };
+
+        function openServiceModal(serviceKey) {
+            const data = servicesData[serviceKey];
+            if(!data) return;
+
+            // Llenar datos
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+            document.getElementById('modal-image').src = data.image;
+
+            // Generar lista de opciones
+            const listContainer = document.getElementById('modal-list');
+            listContainer.innerHTML = ''; // Limpiar anterior
+            
+            data.options.forEach(opt => {
+                const item = document.createElement('div');
+                item.className = "flex justify-between items-center border-b border-gray-100 pb-2 last:border-0";
+                item.innerHTML = `
+                    <div>
+                        <h4 class="font-serif text-dark text-lg">${opt.name}</h4>
+                        <p class="text-xs text-gray-500">${opt.detail}</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-[#a68b5b] text-xs"></i>
+                `;
+                listContainer.appendChild(item);
+            });
+
+            // Mostrar modal
+            document.getElementById('services-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Evitar scroll
+        }
+
+        function closeServiceModal() {
+            document.getElementById('services-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Permitir scroll
+        }
+    </script>
+            
+    </section>
+
+    <footer class="bg-[#0a1a2a] text-white py-8 text-center text-xs opacity-80 relative z-10"><p>© 2025 Hotel Bambuvillas. Todos los derechos reservados.</p></footer>
+
+    <div id="toast-notification"></div>
+
+    <script>
+        lucide.createIcons();
+        
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            
+            // ANIMACIÓN ICONO
+            const btn = document.getElementById('hamburger-btn');
+            btn.classList.toggle('open');
+        }
+
+     
+    </script>
+</body>
+</html>

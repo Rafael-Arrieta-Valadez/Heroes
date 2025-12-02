@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencias - Hotel BAMBUVILLAS</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; color: #333; margin: 0; padding: 0; background-color: #fdfbf7; }
+
+        h1, h2, h3, h4, h5, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .text-gold { color: #a68b5b; }
+        .bg-gold { background-color: #a68b5b; }
+        .bg-gold-gradient { background: linear-gradient(135deg, #bf9e68 0%, #a68b5b 100%); }
+        .bg-dark { background-color: #0a1a2a; }
+
+        /* --- NAVBAR --- */
+        .navbar-transparent { 
+            background-color: transparent; 
+            padding-top: 20px; 
+            padding-bottom: 20px; 
+            transition: all 0.4s ease; 
+            border-bottom: 1px solid rgba(255,255,255,0.15); 
+        }
+        .navbar-scrolled { 
+            background-color: rgba(255, 255, 255, 0.98); 
+            padding-top: 10px; 
+            padding-bottom: 10px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+        
+        .nav-link { 
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 600; 
+            white-space: nowrap; position: relative; color: white;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0;
+            background-color: #a68b5b; transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: #a68b5b !important; }
+
+        /* --- ANIMACIÓN DE LA HAMBURGUESA --- */
+        .hamburger-btn {
+            width: 34px; height: 26px; position: relative; background: none; border: none; cursor: pointer; padding: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 60;
+        }
+        .hamburger-line {
+            display: block; width: 100%; height: 3px; background-color: #1f2937; border-radius: 2px; transition: all 0.3s ease-in-out; transform-origin: center;
+        }
+        .hamburger-btn.open .line-1 { transform: translateY(11.5px) rotate(45deg); }
+        .hamburger-btn.open .line-2 { opacity: 0; transform: translateX(-20px); }
+        .hamburger-btn.open .line-3 { transform: translateY(-11.5px) rotate(-45deg); }
+
+        /* Estilos Navbar Desktop */
+        @media (min-width: 1150px) {
+            #desktop-nav { display: flex; }
+            #mobile-nav-controls { display: none; }
+            .navbar-scrolled .nav-link { color: #333; }
+            .navbar-scrolled .nav-link.active { color: #a68b5b; }
+            .logo-text { color: white; transition: color 0.3s; }
+            .navbar-scrolled .logo-text { color: #333; }
+        }
+        
+        /* Estilos Navbar Móvil */
+        @media (max-width: 1149px) {
+            #desktop-nav { display: none; }
+            #mobile-nav-controls { display: flex; }
+            #main-navbar { background-color: white !important; padding: 10px 20px !important; box-shadow: 0 2px 10px rgba(0,0,0,0.05); height: 70px; display: flex; align-items: center; border-bottom: none; }
+            .nav-link { color: #333 !important; font-size: 1rem; margin-bottom: 10px; }
+            .logo-text { color: #333 !important; }
+        }
+
+        /* --- HERO SECTION --- */
+        .experiences-hero {
+            height: 60vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #000;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; opacity: 0.7; transition: transform 0.5s ease-out;
+        }
+        .bg-exp-desktop { background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop'); }
+        
+        @media (max-width: 768px) {
+            .experiences-hero { height: 50vh; margin-top: 60px; }
+            .bg-exp-desktop { background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=2070&auto=format&fit=crop') !important; background-attachment: fixed !important; background-position: center center; background-size: cover; }
+            #hero-content h1 { font-size: 2.5rem; }
+        }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)); }
+
+        /* --- TARJETAS --- */
+        .activity-card {
+            background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .activity-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .activity-img-container { height: 250px; overflow: hidden; }
+        .activity-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .activity-card:hover .activity-img { transform: scale(1.1); }
+
+        /* --- MODAL DE VIDEO Y DETALLES --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 2000;
+            backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background: white; width: 100%; max-width: 1000px; /* Más ancho para video */
+            border-radius: 16px; overflow: hidden; position: relative;
+            transform: translateY(20px); transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex; flex-direction: column;
+        }
+        @media(min-width: 768px) { .modal-content { flex-direction: row; height: 550px; } }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        
+        .modal-close { 
+            position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; 
+            color: #333; z-index: 20; line-height: 1;
+            background: white; border-radius: 50%; width: 40px; height: 40px; text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .modal-close:hover { color: #a68b5b; }
+
+        .bg-footer { background-color: #0a1a2a; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="antialiased bg-gray-50">
+
+    <header class="fixed w-full z-50 top-0 left-0 transition-all duration-300 navbar-transparent" id="main-navbar">
+        <div class="max-w-[1800px] mx-auto px-6 w-full flex justify-between items-center h-full">
+            
+            <div id="desktop-nav" class="w-full justify-center items-center">
+                <nav class="flex space-x-8">
+                    <a href="index.html" class="nav-link transition">Inicio</a>
+                    <a href="habitaciones.html" class="nav-link transition">Habitaciones</a>
+                    <a href="restaurante.html" class="nav-link transition">Restaurante "Dharma"</a>
+                    <a href="servicios.html" class="nav-link transition">Servicios / Amenidades</a>
+                    <a href="galeria.html" class="nav-link transition">Galería</a>
+                    <a href="#" class="nav-link active transition font-bold">Experiencias / Actividades</a>
+                    <a href="opiniones.html" class="nav-link transition">Opiniones</a>
+                    <a href="contacto.html" class="nav-link transition">Contacto / Ubicación</a>
+                </nav>
+            </div>
+
+            <div id="mobile-nav-controls" class="w-full justify-between items-center h-full">
+                 <div class="md:hidden w-8"></div> 
+                <div class="text-center"><span class="text-[0.6rem] tracking-[0.3em] uppercase text-gray-500 font-bold block leading-tight logo-text">Hotel</span><a href="index.html" class="text-2xl font-serif text-gray-800 tracking-wide logo-text">BAMBUVILLAS</a></div>
+                <button id="hamburger-btn" onclick="toggleMenu()" class="hamburger-btn focus:outline-none logo-text">
+                    <span class="hamburger-line line-1"></span><span class="hamburger-line line-2"></span><span class="hamburger-line line-3"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="hidden bg-white absolute top-full left-0 w-full shadow-lg flex flex-col justify-center items-center py-10 z-40" id="mobile-menu">
+            <a href="index.html" class="nav-link text-lg mb-4 text-gray-800">Inicio</a>
+            <a href="habitaciones.html" class="nav-link text-lg mb-4 text-gray-800">Habitaciones</a>
+            <a href="restaurante.html" class="nav-link text-lg mb-4 text-gray-800">Restaurante</a>
+            <a href="servicios.html" class="nav-link text-lg mb-4 text-gray-800">Servicios</a>
+            <a href="#" class="nav-link text-lg mb-4 text-gold font-bold">Experiencias</a>
+            <a href="contacto.html" class="nav-link text-lg mb-4 text-gray-800">Contacto</a>
+        </div>
+    </header>
+
+    <section class="experiences-hero">
+        <div class="hero-bg bg-exp-desktop" id="hero-bg-element"></div>
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl" id="hero-content">
+            <span class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-4 block font-bold">Conecta con tu ser</span>
+            <h1 class="text-5xl md:text-7xl text-white font-serif mb-6 leading-tight drop-shadow-xl">Experiencias Inolvidables</h1>
+            <p class="text-white/90 text-sm md:text-lg font-light max-w-xl mx-auto leading-relaxed">Deja que la naturaleza te envuelva. Renueva tu cuerpo, libera tu mente y encuentra armonía en cada rincón.</p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#fdfbf7]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.3em] uppercase font-bold">Relajacion y Ecoturismo</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-dark mt-3">Descubre la Magia</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="activity-card group cursor-pointer" onclick="openModal('yoga')">
+                    <div class="activity-img-container"><img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=2069&auto=format&fit=crop" class="activity-img"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif mb-2 text-dark">Meditacion</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-light">Recibe el día con una sesión de yoga frente a la selva.</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Diario 7:00 AM</span>
+                            <span class="text-gold text-sm font-bold group-hover:underline">Ver video y detalles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card group cursor-pointer" onclick="openModal('temazcal')">
+                    <div class="activity-img-container"><img src="/imgs/temazcal.jpeg" class="activity-img"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif mb-2 text-dark">Temazcal</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-light">Purifica cuerpo y espíritu en nuestro tradicional baño de vapor.</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Previa Reserva</span>
+                            <span class="text-gold text-sm font-bold group-hover:underline">Ver video y detalles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card group cursor-pointer" onclick="openModal('temazcal')">
+                    <div class="activity-img-container"><img src="/imgs/temazcal.jpeg" class="activity-img"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif mb-2 text-dark">Temazcal</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-light">Purifica cuerpo y espíritu en nuestro tradicional baño de vapor.</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Previa Reserva</span>
+                            <span class="text-gold text-sm font-bold group-hover:underline">Ver video y detalles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card group cursor-pointer" onclick="openModal('temazcal')">
+                    <div class="activity-img-container"><img src="/imgs/temazcal.jpeg" class="activity-img"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif mb-2 text-dark">Temazcal</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-light">Purifica cuerpo y espíritu en nuestro tradicional baño de vapor.</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Previa Reserva</span>
+                            <span class="text-gold text-sm font-bold group-hover:underline">Ver video y detalles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card group cursor-pointer" onclick="openModal('temazcal')">
+                    <div class="activity-img-container"><img src="/imgs/temazcal.jpeg" class="activity-img"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif mb-2 text-dark">Temazcal</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-light">Purifica cuerpo y espíritu en nuestro tradicional baño de vapor.</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Previa Reserva</span>
+                            <span class="text-gold text-sm font-bold group-hover:underline">Ver video y detalles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card group cursor-pointer" onclick="openModal('senderismo')">
+                    <div class="activity-img-container"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070&auto=format&fit=crop" class="activity-img"></div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif mb-2 text-dark">Rutas de Senderismo</h3>
+                        <p class="text-gray-500 text-sm mb-4 font-light">Explora los senderos privados de Bambuvillas.</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Guía disponible</span>
+                            <span class="text-gold text-sm font-bold group-hover:underline">Ver video y detalles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+    
+
+    <footer class="bg-[#0a1a2a] text-white py-8 text-center text-xs opacity-80 relative z-10"><p>© 2025 Hotel Bambuvillas. Todos los derechos reservados.</p></footer>
+
+    <div id="activity-modal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            
+            <div class="w-full md:w-[60%] h-64 md:h-full relative bg-black flex items-center justify-center">
+                <video id="modal-video" class="w-full h-full object-cover" controls playsinline>
+                    <source id="video-source" src="" type="video/mp4">
+                    Tu navegador no soporta video.
+                </video>
+            </div>
+            
+            <div class="w-full md:w-[40%] p-8 md:p-10 flex flex-col justify-center bg-white">
+                <span class="text-gold text-xs tracking-[0.2em] uppercase font-bold mb-2">Experiencia Exclusiva</span>
+                <h3 id="modal-title" class="text-3xl font-serif text-dark mb-4 leading-tight"></h3>
+                <p id="modal-desc" class="text-gray-600 text-sm leading-relaxed mb-6 font-light"></p>
+                
+                <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-100">
+                    <ul id="modal-details" class="space-y-2 text-xs text-gray-600 font-medium uppercase tracking-wide">
+                        </ul>
+                </div>
+                
+                <a id="modal-cta" href="#" target="_blank" class="w-full block bg-gold text-white text-center px-6 py-4 text-xs uppercase tracking-[0.2em] hover:bg-dark transition duration-300 rounded font-bold shadow-lg">
+                    Reservar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            const btn = document.getElementById('hamburger-btn');
+            btn.classList.toggle('open');
+        }
+
+        function irALittleHotelier() {
+            window.location.href = "https://www.littlehotelier.com/properties/PON_AQUI_TU_ID_DE_HOTEL";
+        }
+
+        // --- DATOS DE ACTIVIDADES (CON VIDEO) ---
+        // IMPORTANTE: Pon tus videos en una carpeta llamada /videos/ y actualiza los nombres
+        const activitiesData = {
+            'yoga': {
+                title: 'Yoga al Amanecer',
+                // CAMBIA ESTO POR TU RUTA DE VIDEO REAL:
+                video: '/videos/yoga_demo.mp4', 
+                description: 'Conecta cuerpo y mente con nuestras sesiones diarias. En una plataforma de madera rodeada de selva, escucharás el despertar de la naturaleza mientras fluyes a través de asanas.',
+                details: ['Horario: 7:00 AM', 'Duración: 60 min', 'Incluye: Tapete y té herbal'],
+                whatsapp: 'Hola, me interesa reservar la sesión de Yoga al Amanecer'
+            },
+            'temazcal': {
+                title: 'Ceremonia de Temazcal',
+                // CAMBIA ESTO POR TU RUTA DE VIDEO REAL:
+                video: '/videos/temazcal.mp4', 
+                description: 'Vive un renacimiento espiritual y físico. El Temazcal es un baño de vapor prehispánico guiado por un chamán para desintoxicar el cuerpo y purificar el espíritu.',
+                details: ['Duración: 90 min', 'Mínimo: 2 personas', 'Incluye: Guía (Chamán)'],
+                whatsapp: 'Hola, quisiera información para reservar el Temazcal'
+            },
+            'senderismo': {
+                title: 'Rutas de Senderismo',
+                // CAMBIA ESTO POR TU RUTA DE VIDEO REAL:
+                video: '/videos/hiking_demo.mp4', 
+                description: 'Adéntrate en los senderos privados de Bambuvillas. Descubre la flora y fauna local y árboles centenarios en una caminata guiada llena de descubrimientos.',
+                details: ['Duración: 2 horas', 'Nivel: Fácil / Intermedio', 'Incluye: Guía experto'],
+                whatsapp: 'Hola, me interesa el tour de Senderismo'
+            }
+        };
+
+        // --- FUNCIONES DEL MODAL DE VIDEO ---
+        function openModal(activityId) {
+            const data = activitiesData[activityId];
+            if (!data) return;
+
+            // 1. Configurar Textos
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-desc').innerText = data.description;
+            document.getElementById('modal-cta').href = `https://wa.me/528148796155?text=${encodeURIComponent(data.whatsapp)}`;
+
+            // 2. Configurar Detalles
+            const detailsList = document.getElementById('modal-details');
+            detailsList.innerHTML = '';
+            data.details.forEach(detail => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check text-gold mr-2"></i> ${detail}`;
+                detailsList.appendChild(li);
+            });
+
+            // 3. Configurar Video
+            const videoPlayer = document.getElementById('modal-video');
+            const videoSource = document.getElementById('video-source');
+            
+            // Si tienes un video real, usa esto. Si no, pon una imagen poster temporal.
+            if(data.video) {
+                videoSource.src = data.video;
+                videoPlayer.load(); // Recargar el player con la nueva fuente
+                // Opcional: videoPlayer.play(); // Descomentar para autoplay (puede ser bloqueado por audio)
+            }
+
+            // 4. Mostrar Modal
+            document.getElementById('activity-modal').classList.add('active');
+            document.body.style.overflow = 'hidden'; // Bloquear scroll de fondo
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('activity-modal');
+            const videoPlayer = document.getElementById('modal-video');
+            
+            modal.classList.remove('active');
+            videoPlayer.pause(); // Pausar video al cerrar
+            videoPlayer.currentTime = 0; // Reiniciar video
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOutside(e) {
+            if (e.target === document.getElementById('activity-modal')) {
+                closeModal();
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            if(window.innerWidth > 1150) {
+                const nav = document.getElementById('main-navbar');
+                const links = document.querySelectorAll('.nav-link');
+                const logoTexts = document.querySelectorAll('.logo-text');
+
+                if(window.scrollY > 50) {
+                    nav.classList.remove('navbar-transparent'); nav.classList.add('navbar-scrolled');
+                    links.forEach(link => { link.classList.remove('text-white'); link.classList.add('text-gray-900'); });
+                    logoTexts.forEach(el => { el.classList.remove('text-white'); el.classList.add('text-gray-900'); });
+                } else {
+                    nav.classList.add('navbar-transparent'); nav.classList.remove('navbar-scrolled');
+                    links.forEach(link => { link.classList.add('text-white'); link.classList.remove('text-gray-900'); });
+                    logoTexts.forEach(el => { el.classList.add('text-white'); el.classList.remove('text-gray-900'); });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

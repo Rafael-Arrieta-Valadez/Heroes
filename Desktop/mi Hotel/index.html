@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hotel BAMBUVILLAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+
+    <style>
+        /* --- ESTILOS BASE --- */
+        body { font-family: 'Montserrat', sans-serif; color: #333; margin: 0; padding: 0; background-color: #f8f5f2; overflow-x: hidden; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .text-gold { color: #a68b5b; }
+        
+        /* --- NAVBAR --- */
+        #main-navbar { z-index: 100; }
+        
+        .navbar-transparent { 
+            background: transparent;
+            padding-top: 25px; padding-bottom: 25px; transition: all 0.4s ease; border-bottom: none;
+        }
+        .navbar-scrolled { 
+            background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            padding-top: 15px; padding-bottom: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        /* Enlaces Desktop */
+        .nav-link { 
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; font-weight: 500; 
+            white-space: nowrap; position: relative; transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 1px; bottom: -5px; left: 0;
+            background-color: #a68b5b; transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* --- ESTILO NUEVO: FIRMA BAMBU VILLAS --- */
+        .bambu-signature {
+            font-family: 'Great Vibes', cursive;
+            text-transform: none; /* Para que salga en minúsculas aunque el menú sea mayúsculas */
+            font-size: 1.3em; /* Tamaño relativo */
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-left: 5px;
+            opacity: 0.9; /* Sutil */
+            vertical-align: middle;
+        }
+
+        /* Ajuste de la firma para móvil */
+        @media (max-width: 1024px) {
+            .bambu-signature {
+                display: block; /* Que baje al siguiente renglón */
+                font-size: 0.6em; /* Más pequeño en celular */
+                margin-left: 0;
+                margin-top: -5px;
+                color: #a68b5b; /* Color dorado sutil */
+            }
+        }
+
+        /* --- MENÚ MÓVIL (Full Screen) --- */
+        #mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: white; z-index: 90; padding-top: 100px;
+            flex-direction: column; align-items: center; justify-content: flex-start;
+            display: none; /* Oculto por defecto */
+        }
+        #mobile-menu.show-menu { display: flex; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Estilo enlaces menú móvil */
+        .mobile-link {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #333;
+            margin-bottom: 1.5rem; text-decoration: none; transition: color 0.3s;
+            text-align: center;
+        }
+        .mobile-link:hover { color: #a68b5b; }
+
+        /* --- BOTÓN HAMBURGUESA --- */
+        .hamburger-btn { 
+            width: 30px; height: 24px; position: relative; background: none; border: none; 
+            cursor: pointer; padding: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 110; 
+        }
+        .hamburger-line { 
+            display: block; width: 100%; height: 2px; background-color: white; 
+            border-radius: 2px; transition: 0.3s; 
+        }
+        
+        /* Animación X */
+        .hamburger-btn.open .line-1 { transform: translateY(11px) rotate(45deg); background-color: #333 !important; }
+        .hamburger-btn.open .line-2 { opacity: 0; }
+        .hamburger-btn.open .line-3 { transform: translateY(-11px) rotate(-45deg); background-color: #333 !important; }
+
+        /* Colores Navbar Scrolled */
+        .navbar-scrolled .hamburger-line { background-color: #333; }
+        .navbar-scrolled .logo-text { color: #333 !important; text-shadow: none !important; }
+        .navbar-scrolled .nav-link { color: #333 !important; }
+
+        /* --- HERO SECTION --- */
+        .hero-wrapper { 
+            position: relative; 
+            min-height: 100vh; min-height: 100dvh; 
+            overflow: hidden; width: 100%;
+        }
+        .desktop-hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('/imgs/10.jpeg'); 
+            background-size: cover; background-position: center center;
+            z-index: 0;
+        }
+        @media (min-width: 1024px) {
+             .desktop-hero-bg { animation: zoomBg 20s infinite alternate; }
+        }
+        @keyframes zoomBg { from { transform: scale(1); } to { transform: scale(1.05); } }
+        .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.2); z-index: 1; pointer-events: none; }
+        .hero-center-content {
+            position: relative; z-index: 10; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding-top: 80px;
+        }
+
+        /* --- WIDGET DE RESERVAS (PC) --- */
+        .booking-bar-container {
+            display: none; width: 100%; max-width: 1050px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 12px; margin-top: 60px;
+            border-radius: 100px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            position: relative; z-index: 20;
+        }
+        @media (min-width: 1024px) { .booking-bar-container { display: block; } }
+
+        .booking-row { display: flex; width: 100%; align-items: center; height: 50px; }
+        .booking-input-group {
+            border-right: 1px solid #e5e7eb; padding: 0 25px; 
+            display: flex; align-items: center; position: relative; height: 100%; flex-grow: 1; z-index: 25;
+        }
+        .booking-input-group:last-child { border-right: none; }
+        .input-clean-booking { border: none; outline: none; width: 100%; color: #1f2937; font-size: 0.9rem; font-weight: 500; background: transparent; cursor: pointer; position: relative; z-index: 30; }
+        .label-booking { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: #a68b5b; font-weight: 700; display: block; margin-bottom: 2px; }
+        .btn-search-gold {
+            background: linear-gradient(135deg, #bf9e68 0%, #8c7a5b 100%);
+            color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+            border: none; height: 50px; width: 100%; border-radius: 50px;
+            cursor: pointer; font-size: 0.8rem; transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(166, 139, 91, 0.4);
+            position: relative; z-index: 30;
+        }
+        .btn-search-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(166, 139, 91, 0.6); }
+
+        /* Dropdown Ocupación */
+        .occupancy-dropdown {
+            display: none; position: absolute; top: 75px; left: 50%; transform: translateX(-50%);
+            width: 350px; background: white; border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2); padding: 20px; z-index: 50;
+        }
+        .occupancy-dropdown.show { display: block; }
+        .counter-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; background: white; color: #333; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+
+        /* --- MÓVIL ESTILOS (CONTENIDO) --- */
+        @media (max-width: 768px) {
+            .desktop-hero-bg { 
+                background-image: url('/imgs/PASILLO.jpeg') !important; 
+                background-position: center center; height: 100%;
+            }
+            .hero-wrapper { height: 100dvh; }
+            
+            .mobile-card-container { 
+                display: block; position: absolute; bottom: 0; left: 0; width: 100%; 
+                padding: 20px; padding-bottom: 30px; background: transparent; z-index: 50; 
+            }
+            .mobile-booking-widget {
+                background: rgba(255, 255, 255, 0.98); border-radius: 24px; padding: 20px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.15); backdrop-filter: blur(10px);
+                margin-bottom: 20px; position: relative;
+            }
+            .mob-input-row { border-bottom: 1px solid #f0f0f0; padding: 12px 0; display: flex; align-items: center; position: relative; }
+            .mob-input-row:last-of-type { border-bottom: none; padding-bottom: 20px; }
+            .mob-icon { color: #a68b5b; width: 20px; text-align: center; margin-right: 15px; font-size: 1.1rem; }
+            
+            .exp-scroll { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 10px; scrollbar-width: none; position: relative; z-index: 51; }
+            .exp-item { min-width: 80px; text-align: center; cursor: pointer; }
+            .exp-img { width: 80px; height: 80px; border-radius: 16px; object-fit: cover; margin-bottom: 5px; border: 2px solid white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            .exp-title { color: white; font-size: 0.65rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8); font-weight: 600; }
+        }
+
+        /* --- FOOTER ESTILOS --- */
+        .footer-bg { background-color: #0B1120; color: white; position: relative; z-index: 20; }
+        .footer-title { color: #a68b5b; font-size: 0.7rem; letter-spacing: 0.2em; font-weight: 700; margin-bottom: 1.5rem; text-transform: uppercase; display: block; }
+        .footer-link { color: #e5e7eb; text-decoration: none; transition: color 0.3s; font-weight: 300; display: block; margin-bottom: 0.8rem; font-size: 0.9rem; }
+        .footer-link:hover { color: #a68b5b; }
+        .footer-divider { border-color: rgba(255,255,255,0.1); margin: 3rem 0; }
+        
+        /* Modal Video */
+        #video-modal { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.5s; }
+        #video-modal.active { display: flex; opacity: 1; }
+        .video-container { width: 90%; max-width: 800px; position: relative; aspect-ratio: 16/9; }
+        .modal-close-btn { position: absolute; top: -40px; right: 0; color: white; cursor: pointer; font-size: 1.2rem; font-weight: bold; z-index: 10000; }
+
+        /* --- INSTAGRAM FLOTANTE --- */
+        .floating-insta {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            /* Degradado oficial de Instagram */
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-decoration: none;
+            z-index: 80; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-insta:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Ajuste para móvil para bajarlo a la esquina */
+        @media (max-width: 768px) {
+            .floating-insta {
+                bottom: 25px; 
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 24px;
+            }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="fixed w-full top-0 left-0 transition-all duration-300 navbar-transparent" id="main-navbar">
+        <div class="max-w-[1800px] mx-auto px-6 w-full flex justify-between items-center h-full">
+            
+            <div id="desktop-nav" class="w-full justify-center items-center hidden lg:flex">
+                <nav class="flex space-x-10">
+                    <a href="index.html" class="nav-link text-white hover:text-gold">Inicio</a>
+                    <a href="habitaciones.html" class="nav-link text-white hover:text-gold">Habitaciones</a>
+                    <a href="restaurante.html" class="nav-link text-white hover:text-gold">Restaurante</a>
+                    <a href="servicios.html" class="nav-link text-white hover:text-gold">Servicios</a>
+                    <div class="text-center px-6"><span class="text-[0.6rem] tracking-[0.4em] uppercase text-white block mb-1 logo-text font-light">Hotel</span><a href="index.html" class="text-2xl font-serif text-white tracking-wide logo-text font-bold">BAMBUVILLAS</a></div>
+                    <a href="galeria.html" class="nav-link text-white hover:text-gold">Galería</a>
+                    
+                    <a href="experiencias.html" class="nav-link text-white hover:text-gold">
+                        Experiencias <span class="bambu-signature">/By Bambu Villas</span>
+                    </a>
+                    
+                    <a href="opiniones.html" class="nav-link text-white hover:text-gold">Opiniones</a>
+                    <a href="contacto.html" class="nav-link text-white hover:text-gold">Contacto</a>
+                </nav>
+            </div>
+
+            <div class="lg:hidden flex justify-between items-center w-full relative z-[120]">
+                <div class="w-8"></div>
+                
+                <div class="text-center">
+                    <a href="index.html" id="mobile-logo" class="text-2xl font-serif text-white font-bold logo-text" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">BAMBUVILLAS</a>
+                </div>
+
+                <button id="hamburger-btn" onclick="toggleMenu()" class="hamburger-btn focus:outline-none">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu">
+            <a href="index.html" class="mobile-link">Inicio</a>
+            <a href="habitaciones.html" class="mobile-link">Habitaciones</a>
+            <a href="restaurante.html" class="mobile-link">Restaurante "Dharma"</a>
+            <a href="servicios.html" class="mobile-link">Servicios</a>
+            <a href="galeria.html" class="mobile-link">Galería</a>
+            
+            <a href="experiencias.html" class="mobile-link">
+                Experiencias <span class="bambu-signature">/By Bambu Villas</span>
+            </a>
+            
+            <a href="opiniones.html" class="mobile-link">Opiniones</a>
+            <a href="contacto.html" class="mobile-link font-bold text-gold">Contacto / Ubicación</a>
+        </div>
+    </header>
+
+    <div class="hero-wrapper">
+        <div class="desktop-hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-center-content w-full h-screen hidden lg:flex">
+            <div class="big-logo text-white animate-fade-in-up mb-10 text-center">
+                <span class="text-sm tracking-[0.5em] uppercase block mb-4 font-light opacity-90">Bienvenido al Paraíso</span>
+                <h1 class="text-7xl font-serif tracking-wider drop-shadow-2xl">BAMBUVILLAS</h1>
+                <p class="text-white/80 mt-4 text-lg font-light tracking-widest italic">Wellness & Nature</p>
+            </div>
+            
+            <div class="booking-bar-container">
+                <div class="booking-row">
+                    <div class="booking-input-group w-1/4">
+                        <div class="w-full"><span class="label-booking">Destino</span><input type="text" class="input-clean-booking" value="Amatlan-Tepoztlán, Morelos" readonly></div>
+                    </div>
+                    <div class="booking-input-group w-1/4 cursor-pointer" id="date-trigger">
+                        <i class="far fa-calendar-alt text-gold text-lg mr-3"></i>
+                        <div class="w-full"><span class="label-booking">Fechas</span><div class="flex text-sm font-medium text-gray-700"><input id="checkin-desktop" class="bg-transparent outline-none w-20 cursor-pointer" placeholder="Llegada"><span class="mx-2 text-gray-300">|</span><input id="checkout-desktop" class="bg-transparent outline-none w-20 cursor-pointer" placeholder="Salida"></div></div>
+                    </div>
+                    <div class="booking-input-group w-1/4 cursor-pointer" onclick="toggleOccupancy(event)">
+                        <i class="far fa-user text-gold text-lg mr-3"></i>
+                        <div class="w-full"><span class="label-booking">Huéspedes</span><div class="text-sm font-medium text-gray-700 truncate"><span id="display-adults">2</span> Adultos, <span id="display-rooms">1</span> Hab</div></div>
+                        <i class="fas fa-chevron-down text-gray-300 text-xs ml-2"></i>
+                    </div>
+                    <div class="pl-2 w-1/5"><button onclick="buscarHabitacionInteligente()" class="btn-search-gold shadow-lg">RESERVAR AHORA</button></div>
+                </div>
+                <div id="occupancy-dropdown" class="occupancy-dropdown">
+                    <div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-gray-700">Adultos</span><div class="flex items-center gap-3"><button class="counter-btn" onclick="updateCount('adults', -1)">-</button><span id="count-adults" class="font-bold w-4 text-center">2</span><button class="counter-btn" onclick="updateCount('adults', 1)">+</button></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-card-container lg:hidden">
+            <div class="mobile-booking-widget">
+                <div class="mob-input-row">
+                    <div class="mob-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="w-full">
+                        <span class="label-booking">Destino</span>
+                        <input type="text" class="input-clean-booking" value="Amatlan-Tepoztlán, Morelos" readonly>
+                    </div>
+                </div>
+
+                <div class="mob-input-row">
+                    <div class="mob-icon"><i class="far fa-calendar-alt"></i></div>
+                    <div class="w-full">
+                        <span class="label-booking">Fechas</span>
+                        <input type="text" id="date-range-mobile" class="input-clean-booking" placeholder="Seleccionar fechas" readonly style="pointer-events: auto;">
+                    </div>
+                </div>
+
+                <div class="mob-input-row">
+                    <div class="mob-icon"><i class="far fa-user"></i></div>
+                    <div class="w-full relative">
+                        <span class="label-booking">Huéspedes</span>
+                        <select id="mobile-adults" class="input-clean-booking bg-transparent appearance-none" style="pointer-events: auto;">
+                            <option value="2">2 Adultos</option>
+                            <option value="4">4 Adultos</option>
+                            <option value="2">2 Adultos Loft</option>
+                            <option value="4">4 Adultos Loft</option>
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-0 top-1/2 transform -translate-y-1/2 text-gray-300 text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <button onclick="buscarHabitacionInteligente()" class="btn-search-gold mt-2 shadow-lg" style="pointer-events: auto;">
+                    RESERVAR AHORA
+                </button>
+            </div>
+
+            <div class="exp-scroll">
+                <div class="exp-item" onclick="location.href='habitaciones.html'"><img src="/imgs/CAMAS.jpeg" class="exp-img"><p class="exp-title">Habitaciones</p></div>
+                <div class="exp-item" onclick="location.href='restaurante.html'"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=200" class="exp-img"><p class="exp-title">Restaurante</p></div>
+                <div class="exp-item" onclick="location.href='experiencias.html'"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=200" class="exp-img"><p class="exp-title">Experiencias</p></div>
+                <div class="exp-item" onclick="location.href='galeria.html'"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=200" class="exp-img"><p class="exp-title">Galería</p></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-bg pt-20 pb-10">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 text-center md:text-center">
+                
+                <div class="flex flex-col items-center justify-center">
+                    <span class="text-[0.6rem] tracking-[0.4em] uppercase text-gray-400 block mb-2 font-light">Hotel</span>
+                    <h2 class="text-3xl font-serif text-white tracking-wide mb-4">BAMBUVILLAS</h2>
+                    <img src="favicon.png" alt="Bambuvillas Logo" class="mt-4 w-12 opacity-80 hover:opacity-100 transition-opacity">
+                </div>
+
+                <div>
+                    <span class="footer-title">Contacto</span>
+                    <a href="tel:+5669183132" class="footer-link">T. +56 69 183 132</a>
+                    <a href="tel:+5669183134" class="footer-link">T. +56 69 183 134</a>
+                    <a href="mailto:reservasbambuvillas@gmail.com" class="footer-link">E. reservasbambuvillas@gmail.com</a>
+                    <a href="mailto:contactobambuvillas@gmail.com" class="footer-link">E. contactobambuvillas@gmail.com</a>
+                </div>
+
+                <div>
+                    <span class="footer-title">Explorar</span>
+                    <a href="habitaciones.html" class="footer-link">Habitaciones</a>
+                    <a href="servicios.html" class="footer-link">Servicios</a>
+                    <a href="ubicacion.html" class="footer-link">Ubicación</a>
+                </div>
+
+                <div>
+                    <span class="footer-title">Legal</span>
+                    <a href="privacidad.html" class="footer-link">Privacidad</a>
+                    <a href="terminos.html" class="footer-link">Términos</a>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="text-center">
+                <p class="text-xs text-gray-500 font-light">© 2025 Hotel Bambuvillas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="video-modal">
+        <div class="video-container">
+            <div class="modal-close-btn" onclick="closeVideoModal()">CERRAR <i class="fas fa-times"></i></div>
+            <video id="promo-video" width="100%" height="100%" autoplay muted loop controls playsinline>
+                <source src="/videos/video.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <a href="https://www.instagram.com/bambuvillas.amatlan?igsh=eGs1Zmc0OGJ0bmRn" target="_blank" class="floating-insta" aria-label="Síguenos en Instagram">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <script>
+        lucide.createIcons();
+        
+        // --- LOGICA DEL MENÚ HAMBURGUESA ---
+        function toggleMenu() { 
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('hamburger-btn');
+            const navbar = document.getElementById('main-navbar');
+            menu.classList.toggle('show-menu');
+            btn.classList.toggle('open');
+            if(menu.classList.contains('show-menu')) { navbar.classList.add('navbar-scrolled'); } 
+            else { if(window.scrollY <= 50) navbar.classList.remove('navbar-scrolled'); }
+        }
+
+        // Configuración de fechas (Inicialización)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializamos Flatpickr en Móvil y lo guardamos en una variable
+            flatpickr("#date-range-mobile", { 
+                mode: "range", 
+                minDate: "today", 
+                dateFormat: "d M", 
+                locale: "es", 
+                disableMobile: "true"
+            });
+
+            const checkin = document.getElementById("checkin-desktop");
+            const checkout = document.getElementById("checkout-desktop");
+            if(checkin) {
+                const fpCheckout = flatpickr(checkout, { minDate: "today", dateFormat: "d M", locale: "es" });
+                flatpickr(checkin, { 
+                    minDate: "today", dateFormat: "d M", locale: "es",
+                    onChange: (dates) => { if(dates.length) fpCheckout.set('minDate', dates[0].fp_incr(1)); fpCheckout.open(); }
+                });
+            }
+            setTimeout(() => document.getElementById('video-modal').classList.add('active'), 2000);
+        });
+
+        function closeVideoModal() {
+            document.getElementById('video-modal').classList.remove('active');
+            document.getElementById('promo-video').pause();
+        }
+
+        function toggleOccupancy(e) { e.stopPropagation(); document.getElementById('occupancy-dropdown').classList.toggle('show'); }
+        window.addEventListener('click', (e) => { 
+            if(!e.target.closest('.booking-input-group') && !e.target.closest('.occupancy-dropdown')) 
+                document.getElementById('occupancy-dropdown').classList.remove('show');
+        });
+
+        let counts = { adults: 2, children: 0 };
+        function updateCount(type, change) {
+            if(counts[type] + change < 0) return;
+            counts[type] += change;
+            document.getElementById(`count-${type}`).innerText = counts[type];
+            document.getElementById('display-adults').innerText = counts.adults;
+        }
+
+        // --- FUNCIÓN INTELIGENTE CORREGIDA (Lectura Directa de Datos) ---
+        function buscarHabitacionInteligente() {
+            let checkin = "", checkout = "", adults = 2;
+
+            // 1. INTENTAR LEER DESDE DESKTOP (Si las casillas tienen texto)
+            const desktopIn = document.getElementById('checkin-desktop').value;
+            const desktopOut = document.getElementById('checkout-desktop').value;
+            
+            if(desktopIn && desktopOut) {
+                checkin = desktopIn;
+                checkout = desktopOut;
+                adults = parseInt(document.getElementById('display-adults').innerText) || 2;
+            } 
+            else {
+                // 2. INTENTAR LEER DESDE MÓVIL (Usando el objeto interno de Flatpickr)
+                const mobileInput = document.getElementById('date-range-mobile');
+                
+                // Verificamos si Flatpickr está activo en este input
+                if (mobileInput && mobileInput._flatpickr) {
+                    const selectedDates = mobileInput._flatpickr.selectedDates;
+                    
+                    if (selectedDates.length > 0) {
+                        // Función auxiliar para formatear fecha a "dd Mmm" (ej: 24 Nov)
+                        const formatDate = (date) => {
+                            return mobileInput._flatpickr.formatDate(date, "d M");
+                        };
+
+                        checkin = formatDate(selectedDates[0]);
+
+                        if (selectedDates.length > 1) {
+                            // Si seleccionó rango completo
+                            checkout = formatDate(selectedDates[1]);
+                        } else {
+                            // SI SOLO SELECCIONÓ 1 DÍA: Asumimos salida al día siguiente para no bloquear
+                            const nextDay = new Date(selectedDates[0]);
+                            nextDay.setDate(nextDay.getDate() + 1);
+                            checkout = formatDate(nextDay);
+                        }
+                        
+                        // Leemos adultos del select móvil
+                        const mobileSelect = document.getElementById('mobile-adults');
+                        if(mobileSelect) adults = parseInt(mobileSelect.value) || 2;
+                        
+                    } else {
+                        // El calendario está vacío
+                        alert("Por favor selecciona tus fechas de llegada para continuar.");
+                        return;
+                    }
+                } else {
+                    // Fallback de emergencia si flatpickr no cargó
+                    alert("Error al cargar el calendario. Por favor recarga la página.");
+                    return;
+                }
+            }
+
+            // 3. REDIRECCIÓN
+            window.location.href = `habitaciones.html?adults=${adults}&checkin=${encodeURIComponent(checkin)}&checkout=${encodeURIComponent(checkout)}`;
+        }
+
+        // EFECTO SCROLL
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-navbar');
+            const texts = document.querySelectorAll('.nav-link, .logo-text');
+            const menu = document.getElementById('mobile-menu');
+            if(menu.classList.contains('show-menu')) return;
+            if (window.scrollY > 50) {
+                nav.classList.remove('navbar-transparent'); nav.classList.add('navbar-scrolled');
+                texts.forEach(el => { el.classList.remove('text-white'); el.classList.add('text-gray-800'); });
+            } else {
+                nav.classList.add('navbar-transparent'); nav.classList.remove('navbar-scrolled');
+                texts.forEach(el => { el.classList.add('text-white'); el.classList.remove('text-gray-800'); });
+            }
+        });
+    </script>
+</body>
+</html>

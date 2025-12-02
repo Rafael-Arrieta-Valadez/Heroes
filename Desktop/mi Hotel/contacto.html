@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Hotel Bambuvillas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; color: #333; margin: 0; padding: 0; background-color: #fdfbf7; }
+
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .text-gold { color: #a68b5b; }
+        .bg-gold { background-color: #a18e6e; }
+        .border-gold { border-color: #a18e6e; }
+        .bg-dark { background-color: #0a1a2a; }
+
+        /* --- NAVBAR --- */
+        .navbar-transparent { 
+            background-color: transparent; 
+            padding-top: 20px; 
+            padding-bottom: 20px; 
+            transition: all 0.4s ease; 
+            border-bottom: 1px solid rgba(255,255,255,0.15); 
+        }
+        .navbar-scrolled { 
+            background-color: rgba(255, 255, 255, 0.98); 
+            padding-top: 10px; 
+            padding-bottom: 10px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+        
+        .nav-link { 
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 600; 
+            white-space: nowrap; position: relative; color: white;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0;
+            background-color: #a68b5b; transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: #a68b5b !important; }
+
+        /* --- HAMBURGUESA --- */
+        .hamburger-btn {
+            width: 34px; height: 26px; position: relative; background: none; border: none; cursor: pointer; padding: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 60;
+        }
+        .hamburger-line {
+            display: block; width: 100%; height: 3px; background-color: #1f2937; border-radius: 2px; transition: all 0.3s ease-in-out; transform-origin: center;
+        }
+        .hamburger-btn.open .line-1 { transform: translateY(11.5px) rotate(45deg); }
+        .hamburger-btn.open .line-2 { opacity: 0; transform: translateX(-20px); }
+        .hamburger-btn.open .line-3 { transform: translateY(-11.5px) rotate(-45deg); }
+
+        @media (min-width: 1150px) {
+            #desktop-nav { display: flex; }
+            #mobile-nav-controls { display: none; }
+            .navbar-scrolled .nav-link { color: #333; }
+            .logo-text { color: white; transition: color 0.3s; }
+            .navbar-scrolled .logo-text { color: #333; }
+        }
+        @media (max-width: 1149px) {
+            #desktop-nav { display: none; }
+            #mobile-nav-controls { display: flex; }
+            #main-navbar { background-color: white !important; padding: 10px 20px !important; box-shadow: 0 2px 10px rgba(0,0,0,0.05); height: 70px; display: flex; align-items: center; border-bottom: none; }
+            .nav-link { color: #333 !important; font-size: 1rem; margin-bottom: 10px; }
+            .logo-text { color: #333 !important; }
+        }
+
+        /* --- HERO --- */
+        .contact-hero {
+            height: 60vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #000;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('/imgs/fondoHB.jpeg');
+            background-size: cover; background-position: center; opacity: 0.7; transition: transform 0.5s ease-out;
+        }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)); }
+
+        /* --- ESTILOS CONTACTO --- */
+        .contact-card {
+            background: white; padding: 3rem 2rem; text-align: center; border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+        }
+        .contact-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: #a68b5b; }
+        
+        .icon-box {
+            width: 70px; height: 70px; background-color: #f9f9f9; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: #a68b5b; margin-bottom: 1.5rem; font-size: 1.5rem; transition: all 0.3s;
+        }
+        .contact-card:hover .icon-box { background-color: #a68b5b; color: white; }
+
+        .map-container { 
+            width: 100%; height: 500px; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); filter: grayscale(20%); transition: filter 0.3s; 
+        }
+        .map-container:hover { filter: grayscale(0%); }
+
+        .bg-footer { background-color: #0a1a2a; }
+        .bg-newsletter { background-color: rgba(220, 203, 181, 0.95); }
+
+        #toast-notification { visibility: hidden; min-width: 300px; background-color: #333; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 100; left: 50%; bottom: 30px; transform: translateX(-50%); opacity: 0; transition: opacity 0.5s, bottom 0.5s; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 90%; max-width: 400px; }
+        #toast-notification.show { visibility: visible; opacity: 1; bottom: 50px; }
+        #toast-notification.error { background-color: #d32f2f; }
+
+        /* --- BOTÓN FLOTANTE WHATSAPP --- */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366; /* Verde oficial WhatsApp */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-decoration: none;
+            z-index: 100; /* Asegura que esté por encima de todo */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Ajuste móvil */
+        @media (max-width: 768px) {
+            .floating-whatsapp {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 28px;
+            }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="fixed w-full z-50 top-0 left-0 transition-all duration-300 navbar-transparent" id="main-navbar">
+        <div class="max-w-[1800px] mx-auto px-6 w-full flex justify-between items-center h-full">
+            <div id="desktop-nav" class="w-full justify-center items-center">
+                <nav class="flex space-x-8">
+                    <a href="index.html" class="nav-link transition">Inicio</a>
+                    <a href="habitaciones.html" class="nav-link transition">Habitaciones</a>
+                    <a href="restaurante.html" class="nav-link transition">Restaurante "Dharma"</a>
+                    <a href="servicios.html" class="nav-link transition">Servicios</a>
+                    <a href="galeria.html" class="nav-link transition">Galería</a>
+                    <a href="experiencias.html" class="nav-link transition">Experiencias</a>
+                    <a href="opiniones.html" class="nav-link transition">Opiniones</a>
+                    <a href="#" class="nav-link active transition font-bold">Contacto</a>
+                </nav>
+            </div>
+            <div id="mobile-nav-controls" class="w-full justify-between items-center h-full">
+                 <div class="md:hidden w-8"></div> 
+                <div class="text-center">
+                    <span class="text-[0.6rem] tracking-[0.3em] uppercase text-gray-500 font-bold block leading-tight logo-text">Hotel</span>
+                    <a href="index.html" class="text-2xl font-serif text-gray-800 tracking-wide logo-text">BAMBUVILLAS</a>
+                </div>
+                <button id="hamburger-btn" onclick="toggleMenu()" class="hamburger-btn focus:outline-none logo-text">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </button>
+            </div>
+        </div>
+        <div class="hidden bg-white absolute top-full left-0 w-full shadow-lg flex flex-col justify-center items-center py-10 z-40" id="mobile-menu">
+            <a href="index.html" class="nav-link text-lg mb-4 text-gray-800">Inicio</a>
+            <a href="habitaciones.html" class="nav-link text-lg mb-4 text-gray-800">Habitaciones</a>
+            <a href="servicios.html" class="nav-link text-lg mb-4 text-gray-800">Servicios</a>
+            <a href="opiniones.html" class="nav-link text-lg mb-4 text-gray-800">Opiniones</a>
+            <a href="#" class="nav-link text-lg mb-4 text-gold font-bold">Contacto</a>
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <div class="hero-bg" id="hero-bg-element"></div>
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl" id="hero-content">
+            <span class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-4 block font-bold">Estamos para servirte</span>
+            <h1 class="text-5xl md:text-7xl text-white font-serif mb-6 leading-tight drop-shadow-xl">Ubicación & Contacto</h1>
+            <p class="text-white/90 text-sm md:text-lg font-light max-w-xl mx-auto leading-relaxed">
+                Un refugio escondido en el corazón de Amatlán. Encuentra tu camino hacia la tranquilidad.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.2em] uppercase font-bold">Canales Oficiales</span>
+                <h2 class="text-4xl font-serif text-dark mt-3">Comunicate con Nosotros</h2>
+                <div class="w-24 h-[1px] bg-gold mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                <div class="contact-card group">
+                    <div class="icon-box">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-gray-900">Nuestra Ubicación</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        Calle Huaxocotes S/N<br>Amatlán de Quetzalcóatl, Morelos, México
+                    </p>
+                    <a href="https://goo.gl/maps/tu-link-aqui" target="_blank" class="text-[0.7rem] uppercase tracking-widest font-bold text-gold border-b border-transparent hover:border-gold transition pb-1">Ver en Google Maps</a>
+                </div>
+
+                <div class="contact-card group">
+                    <div class="icon-box">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-gray-900">Atención Directa</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-2">Estamos disponibles 24/7</p>
+                    
+                    <div class="space-y-2 mb-4">
+      
+                        <a href="https://wa.me/525669183132" class="block text-lg font-medium text-gray-800 hover:text-gold transition">+56 69 183 132</a>
+                    </div>
+                    
+                    <a href="https://wa.me/525669183132" target="_blank" class="inline-block bg-gold text-white px-6 py-3 text-[0.7rem] uppercase tracking-widest font-bold hover:bg-dark transition duration-300">
+                        Enviar Mensaje
+                    </a>
+                </div>
+
+                <div class="contact-card group">
+                    <div class="icon-box">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-gray-900">Correo Electrónico</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-2">Para reservaciones y eventos</p>
+                    
+                    <div class="space-y-2">
+                        <a href="mailto:reservasbambuvillas@gmail.com" class="block text-gold text-sm md:text-base font-medium hover:text-dark transition">reservasbambuvillas@gmail.com</a>
+                        <a href="mailto:contactobambuvillas@gmail.com" class="block text-gold text-sm md:text-base font-medium hover:text-dark transition">contactobambuvillas@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3841.8920967846707!2d-99.0418674247191!3d18.97068608221237!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce0d3489197749%3A0x6d5b74227aa31ee7!2sBamb%C3%BA%20Villas!5e1!3m2!1ses-419!2smx!4v1763065630738!5m2!1ses-419!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-footer text-white pt-16 pb-8 px-6 text-xs font-light">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-16 text-center md:text-left">
+            <div class="flex flex-col items-center justify-center">
+                <span class="text-[0.6rem] tracking-[0.4em] uppercase text-gray-400 block mb-2 font-light">Hotel</span>
+                <h2 class="text-3xl font-serif text-white tracking-wide mb-4">BAMBUVILLAS</h2>
+                <img src="favicon.png" alt="Bambuvillas Logo" class="mt-4 w-12 opacity-80 hover:opacity-100 transition-opacity">
+            </div>
+
+            <div>
+                <h4 class="uppercase tracking-widest mb-6 text-[0.6rem] font-bold text-gold">Contacto</h4>
+                <p class="mb-2 opacity-80">T. +56 6918 3132</p>
+                <p class="mb-2 opacity-80">T. +56 6918 3134</p>
+                <p class="mb-6 opacity-80">E. reservasbambuvillas@gmail.com</p>
+                <p class="mb-6 opacity-80">E. contactobambuvillas@gmail.com</p>
+            </div>
+            <div>
+                <h4 class="uppercase tracking-widest mb-6 text-[0.6rem] font-bold text-gold">Explorar</h4>
+                <ul class="space-y-2 opacity-80 text-[0.7rem] tracking-wide">
+                    <li><a href="habitaciones.html" class="hover:text-gold transition">Habitaciones</a></li>
+                    <li><a href="servicios.html" class="hover:text-gold transition">Servicios</a></li>
+                    <li><a href="contacto.html" class="hover:text-gold transition">Ubicación</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="uppercase tracking-widest mb-6 text-[0.6rem] font-bold text-gold">Legal</h4>
+                <ul class="space-y-2 opacity-80 text-[0.7rem] tracking-wide">
+                    <li><a href="privacidad.html" class="hover:text-gold transition">Privacidad</a></li>
+                    <li><a href="terminos.html" class="hover:text-gold transition">Términos</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center opacity-60 text-[0.65rem]">
+            <p class="mb-2 md:mb-0">© 2025 Hotel Bambuvillas.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/525669183134" target="_blank" class="floating-whatsapp" aria-label="Contáctanos por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="toast-notification"></div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            const btn = document.getElementById('hamburger-btn');
+            btn.classList.toggle('open');
+        }
+
+        // Parallax effect for Hero
+        document.addEventListener('mousemove', function(e) {
+            const heroBg = document.getElementById('hero-bg-element');
+            const x = (window.innerWidth - e.pageX*2) / 90; const y = (window.innerHeight - e.pageY*2) / 90;
+            if(window.innerWidth > 768 && heroBg) { heroBg.style.transform = `translateX(${x}px) translateY(${y}px) scale(1.1)`; }
+        });
+
+        function showToast(message, type) {
+            const toast = document.getElementById("toast-notification");
+            toast.innerText = message; toast.className = ""; toast.classList.add("show");
+            if (type === "error") toast.classList.add("error");
+            setTimeout(function(){ toast.classList.remove("show"); toast.classList.remove("error"); }, 5000);
+        }
+        
+        window.addEventListener('scroll', function() {
+            if(window.innerWidth > 1150) {
+                const nav = document.getElementById('main-navbar');
+                const links = document.querySelectorAll('.nav-link');
+                const logoTexts = document.querySelectorAll('.logo-text');
+
+                if(window.scrollY > 50) {
+                    nav.classList.remove('navbar-transparent'); nav.classList.add('navbar-scrolled');
+                    links.forEach(link => { link.classList.remove('text-white'); link.classList.add('text-gray-900'); });
+                    logoTexts.forEach(el => { el.classList.remove('text-white'); el.classList.add('text-gray-900'); });
+                } else {
+                    nav.classList.add('navbar-transparent'); nav.classList.remove('navbar-scrolled');
+                    links.forEach(link => { link.classList.add('text-white'); link.classList.remove('text-gray-900'); });
+                    logoTexts.forEach(el => { el.classList.add('text-white'); el.classList.remove('text-gray-900'); });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - Hotel Bambuvillas</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; color: #333; margin: 0; padding: 0; background-color: #fdfbf7; overflow-x: hidden; }
+
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+        .text-gold { color: #a68b5b; }
+
+        /* --- NAVBAR --- */
+        .navbar-transparent { background-color: transparent; padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.15); transition: all 0.3s ease; }
+        .navbar-scrolled { background-color: rgba(255, 255, 255, 0.98); padding-top: 10px; padding-bottom: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-link { text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 600; color: white; position: relative; }
+        .nav-link.active { color: #a68b5b !important; }
+
+        /* --- HAMBURGUESA --- */
+        .hamburger-btn { width: 30px; height: 24px; position: relative; background: none; border: none; cursor: pointer; padding: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 60; }
+        .hamburger-line { display: block; width: 100%; height: 3px; background-color: white; border-radius: 2px; transition: all 0.3s ease-in-out; }
+        .navbar-scrolled .hamburger-line { background-color: #333; }
+        .hamburger-btn.open .line-1 { transform: translateY(10.5px) rotate(45deg); background-color: #333 !important; }
+        .hamburger-btn.open .line-2 { opacity: 0; transform: translateX(-20px); }
+        .hamburger-btn.open .line-3 { transform: translateY(-10.5px) rotate(-45deg); background-color: #333 !important; }
+
+        @media (max-width: 1023px) {
+            #desktop-nav { display: none; }
+            #mobile-nav-controls { display: flex; }
+            #main-navbar { background-color: transparent; padding: 10px 20px !important; border-bottom: none; height: 70px; display: flex; align-items: center; }
+            .logo-text { color: white !important; transition: color 0.3s; }
+            #main-navbar.navbar-scrolled .logo-text { color: #333 !important; }
+        }
+        @media (min-width: 1024px) {
+            #desktop-nav { display: flex; }
+            #mobile-nav-controls { display: none; }
+            .navbar-scrolled .nav-link { color: #333; }
+        }
+
+        /* --- HERO --- */
+        .gallery-hero {
+            height: 60vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background-image: url(/imgs/galeriafondo.jpeg); background-size: cover; background-position: center;
+        }
+        @media (min-width: 1024px) { .gallery-hero { height: 70vh; background-attachment: fixed; } }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7)); }
+
+        /* --- AUTO SLIDER (CARRUSEL AUTOMÁTICO) --- */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px; /* Altura fija elegante para celular */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        @media (min-width: 768px) { .slider-container { height: 600px; } } /* Más alto en PC */
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; /* Oculto por defecto */
+            transition: opacity 1s ease-in-out; /* Transición MUY suave (1 segundo) */
+            z-index: 1;
+        }
+
+        .slide.active { opacity: 1; z-index: 2; } /* Visible */
+
+        .slide img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        /* Texto sobre la imagen */
+        .slide-caption {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white; padding: 30px 20px;
+            transform: translateY(20px); opacity: 0; transition: all 0.5s ease 0.5s; /* Retardo para elegancia */
+        }
+        .slide.active .slide-caption { transform: translateY(0); opacity: 1; }
+
+        /* Botones Flechas */
+        .slider-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.2); backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 10; transition: all 0.3s;
+        }
+        .slider-nav-btn:hover { background: #a68b5b; border-color: #a68b5b; }
+        .prev-btn { left: 15px; }
+        .next-btn { right: 15px; }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="fixed w-full z-50 top-0 left-0 transition-all duration-300 navbar-transparent" id="main-navbar">
+        <div class="max-w-[1800px] mx-auto px-6 w-full flex justify-between items-center h-full">
+            <div id="desktop-nav" class="w-full justify-center items-center">
+                <nav class="flex space-x-8">
+                    <a href="index.html" class="nav-link transition">Inicio</a>
+                    <a href="habitaciones.html" class="nav-link transition">Habitaciones</a>
+                    <a href="restaurante.html" class="nav-link transition">Restaurante "Dharma"</a>
+                    <a href="servicios.html" class="nav-link transition">Servicios / Amenidades</a>
+                    <a href="#" class="nav-link active transition font-bold">Galería</a>
+                    <a href="experiencias.html" class="nav-link transition">Experiencias / Actividades</a>
+                    <a href="#" onclick="irALittleHotelier()" class="nav-link transition">Reservaciones</a>
+                    <a href="contacto.html" class="nav-link transition">Contacto / Ubicación</a>
+                </nav>
+            </div>
+            <div id="mobile-nav-controls" class="w-full justify-between items-center h-full">
+                <div class="md:hidden w-8"></div> 
+                <div class="text-center">
+                    <span class="text-[0.6rem] uppercase text-gray-300 font-bold block logo-text tracking-widest">Hotel</span>
+                    <a href="index.html" class="text-2xl font-serif text-white logo-text tracking-wide">BAMBUVILLAS</a>
+                </div>
+                <button id="hamburger-btn" onclick="toggleMenu()" class="hamburger-btn focus:outline-none">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </button>
+            </div>
+        </div>
+        <div class="hidden bg-white fixed top-0 left-0 w-full h-screen flex flex-col justify-center items-center py-10 z-50 transition-opacity duration-300" id="mobile-menu" style="top: 0;">
+            <a href="index.html" class="nav-link text-gray-800 text-xl mb-6">Inicio</a>
+            <a href="habitaciones.html" class="nav-link text-gray-800 text-xl mb-6">Habitaciones</a>
+            <a href="restaurante.html" class="nav-link text-gray-800 text-xl mb-6">Restaurante</a>
+            <a href="servicios.html" class="nav-link text-gray-800 text-xl mb-6">Servicios</a>
+            <a href="#" class="nav-link text-gold font-bold text-xl mb-6">Galería</a>
+            <a href="experiencias.html" class="nav-link text-gray-800 text-xl mb-6">Experiencias</a>
+            <a href="contacto.html" class="nav-link text-gray-800 text-xl mb-6">Contacto</a>
+        </div>
+    </header>
+
+    <section class="gallery-hero">
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 text-center px-6">
+            <span class="text-gold text-xs tracking-[0.4em] uppercase mb-4 block font-bold ">Nuestra Esencia</span>
+            <h1 class="text-4xl md:text-7xl text-white font-serif mb-6 drop-shadow-2xl">Galería Visual</h1>
+            <p class="text-white/90 text-sm md:text-lg font-light max-w-xl mx-auto">Un recorrido por la arquitectura, la naturaleza y la paz que habita en cada rincón.</p>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                <div class="w-full md:w-1/2 relative">
+                    <img src="/imgs/10.jpeg" alt="Arquitectura" class="relative z-10 rounded-lg shadow-2xl w-full h-[300px] md:h-[500px] object-cover grayscale hover:grayscale-0 transition duration-700">
+                </div>
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <span class="text-gold text-xs tracking-[0.2em] uppercase font-bold">El Origen</span>
+                    <h2 class="text-3xl md:text-5xl font-serif text-dark mt-4 mb-6 leading-tight">Nacimiento de un <br><span class="italic text-[#a68b5b]">Sueño Ecológico</span></h2>
+                    <p class="text-gray-700 mb-6 font-normal leading-relaxed text-base text-justify md:text-left px-2 md:px-0">
+                        Bambuvillas no fue construido, fue <strong>cultivado</strong>. La idea nació de la necesidad de crear un refugio que no invadiera el Bosque, sino que formara parte de él.
+                    </p>
+                    <div class="flex justify-center md:justify-start gap-8 border-t border-gray-100 pt-8">
+                        <div class="flex flex-col items-center"><i class="fas fa-leaf text-2xl text-[#a68b5b] mb-2"></i><p class="text-[0.65rem] uppercase font-bold text-gray-800">Eco-Friendly</p></div>
+                        <div class="w-px h-10 bg-gray-200"></div>
+                        <div class="flex flex-col items-center"><i class="fas fa-drafting-compass text-2xl text-[#a68b5b] mb-2"></i><p class="text-[0.65rem] uppercase font-bold text-gray-800">Diseño Único</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-[#0a1a2a] relative">
+        <div class="max-w-4xl mx-auto px-6"> <div class="text-center mb-8">
+                <span class="text-[#a68b5b] text-xs tracking-[0.2em] uppercase font-bold">Recorrido Visual</span>
+                <h2 class="text-2xl md:text-4xl font-serif text-white mt-2">La Experiencia Bambuvillas</h2>
+            </div>
+
+            <div class="slider-container" id="autoSlider">
+                
+                <div class="slide active">
+                    <img src="/imgs/11.jpeg" alt="Piscina">
+                    <div class="slide-caption">
+                        <h3 class="text-2xl font-serif"></h3>
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="/imgs/12.jpeg" alt="Habitación">
+                    <div class="slide-caption">
+                        <h3 class="text-2xl font-serif"></h3>
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="/imgs/13.jpeg" alt="Detalle">
+                    <div class="slide-caption">
+                        <h3 class="text-2xl font-serif"></h3>
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="/imgs/14.jpeg" alt="Relax">
+                    <div class="slide-caption">
+                        <h3 class="text-2xl font-serif"></h3>
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="/imgs/15.jpeg" alt="Noche">
+                    <div class="slide-caption">
+                        
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="/imgs/16.jpeg" alt="Noche">
+                    <div class="slide-caption">
+                        
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="/imgs/17.jpeg" alt="Noche">
+                    <div class="slide-caption">
+                       
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="/imgs/18.jpeg" alt="Noche">
+                    <div class="slide-caption">
+                        
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="/imgs/19.jpeg" alt="Noche">
+                    <div class="slide-caption">
+                        <h3 class="text-2xl font-serif">/h3>
+                        <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                    </div>
+                    <div class="slide">
+                        <img src="/imgs/20.jpeg" alt="Noche">
+                        <div class="slide-caption">
+                            
+                            <p class="text-sm text-gray-200 mt-1 font-light"></p>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-nav-btn prev-btn" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-nav-btn next-btn" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+            </div>
+            
+           
+        </div>
+    </section>
+
+    <footer class="bg-[#0a1a2a] text-white py-12 border-t border-white/10">
+        <div class="text-center">
+            <h3 class="font-serif text-2xl mb-4">BAMBUVILLAS</h3>
+            <p class="text-xs text-gray-400">© 2025 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- MENÚ HAMBURGUESA ---
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            const btn = document.getElementById('hamburger-btn');
+            btn.classList.toggle('open');
+            if (!menu.classList.contains('hidden')) { document.body.style.overflow = 'hidden'; } else { document.body.style.overflow = 'auto'; }
+        }
+
+        // --- NAVBAR SCROLL ---
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('main-navbar');
+            const links = document.querySelectorAll('.nav-link');
+            const logoTexts = document.querySelectorAll('.logo-text');
+            const hamburgerLines = document.querySelectorAll('.hamburger-line');
+            if(window.scrollY > 50) {
+                nav.classList.remove('navbar-transparent'); nav.classList.add('navbar-scrolled');
+                if(window.innerWidth > 1024) links.forEach(l => { l.classList.remove('text-white'); l.classList.add('text-gray-900'); });
+                logoTexts.forEach(el => { el.classList.remove('text-white'); el.classList.add('text-gray-900'); });
+                hamburgerLines.forEach(el => el.style.backgroundColor = '#333');
+            } else {
+                nav.classList.add('navbar-transparent'); nav.classList.remove('navbar-scrolled');
+                if(window.innerWidth > 1024) links.forEach(l => { l.classList.add('text-white'); l.classList.remove('text-gray-900'); });
+                logoTexts.forEach(el => { el.classList.add('text-white'); el.classList.remove('text-gray-900'); });
+                hamburgerLines.forEach(el => el.style.backgroundColor = 'white');
+            }
+        });
+
+        // --- LÓGICA DEL SLIDER AUTOMÁTICO ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        function showSlide(index) {
+            // Remover clase active de todos
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Calcular índice correcto (ciclo infinito)
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+
+            // Activar slide actual
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            // Reiniciar temporizador si el usuario toca un botón
+            clearInterval(slideInterval);
+            showSlide(currentSlide + direction);
+            startAutoSlide(); // Volver a iniciar el auto-play
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 3000); // 3000ms = 3 segundos
+        }
+
+        // Iniciar al cargar
+        startAutoSlide();
+        
+        function irALittleHotelier() { window.location.href = "URL_DE_RESERVA"; }
+    </script>
+</body>
+</html>

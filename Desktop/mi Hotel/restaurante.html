@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Dharma </title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; color: #333; margin: 0; padding: 0; background-color: #fdfbf7; }
+
+        h1, h2, h3, h4, h5, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .text-gold { color: #bf9e68; } /* Dorado estilo Dharma */
+        .border-gold { border-color: #bf9e68; }
+        
+        /* NAVBAR */
+        .navbar-transparent { 
+            background-color: transparent; 
+            padding-top: 20px; 
+            padding-bottom: 20px; 
+            transition: all 0.4s ease; 
+        }
+        .navbar-scrolled { 
+            background-color: rgba(255, 255, 255, 0.98); 
+            padding-top: 10px; 
+            padding-bottom: 10px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+        
+        .nav-link { 
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 600; 
+            position: relative; color: white; 
+        }
+        
+        /* --- ANIMACIÓN DE LA HAMBURGUESA (NUEVO) --- */
+        .hamburger-btn {
+            width: 30px;
+            height: 24px;
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 60;
+        }
+        
+        .hamburger-line {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #1f2937; /* Gris oscuro para contrastar con el fondo blanco móvil */
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+            transform-origin: center;
+        }
+
+        /* Estado Abierto */
+        .hamburger-btn.open .line-1 { transform: translateY(10.5px) rotate(45deg); }
+        .hamburger-btn.open .line-2 { opacity: 0; transform: translateX(-20px); }
+        .hamburger-btn.open .line-3 { transform: translateY(-10.5px) rotate(-45deg); }
+
+        /* Estilos Navbar Desktop */
+        @media (min-width: 1150px) {
+            #desktop-nav { display: flex; }
+            #mobile-nav-controls { display: none; }
+            .navbar-scrolled .nav-link { color: #333; }
+            .navbar-scrolled .logo-text { color: #333 !important; }
+        }
+        
+        /* Estilos Navbar Móvil */
+        @media (max-width: 1149px) {
+            #desktop-nav { display: none; }
+            #mobile-nav-controls { display: flex; }
+            
+            #main-navbar {
+                background-color: white !important; 
+                padding: 10px 20px !important;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+                height: 70px;
+                display: flex;
+                align-items: center;
+            }
+            .nav-link { color: #333 !important; font-size: 1rem; margin-bottom: 10px; }
+            .mobile-logo-text { color: #333 !important; }
+        }
+
+        /* SECCIÓN DHARMA */
+        .dharma-hero {
+            background-color: black; color: white; text-align: center;
+            padding-top: 120px; padding-bottom: 60px; padding-left: 20px; padding-right: 20px;
+            min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .dharma-title { font-size: 3.5rem; margin-bottom: 20px; }
+        .cuisine-italic { font-style: italic; color: #bf9e68; }
+
+        .dharma-btn {
+            border: 1px solid white; background: transparent; color: white;
+            padding: 15px 40px; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+            margin-top: 40px; transition: all 0.3s ease; cursor: pointer;
+        }
+        .dharma-btn:hover { background: white; color: black; }
+
+        /* IMAGEN INFERIOR */
+        .restaurant-image-container { width: 100%; height: 60vh; overflow: hidden; position: relative; }
+        .restaurant-img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* MENÚ SECCIÓN */
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; padding: 4rem 2rem; max-w-7xl mx-auto;
+        }
+
+        /* FOOTER */
+        .bg-footer { background-color: #0a1a2a; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="fixed w-full z-50 top-0 left-0 transition-all duration-300 navbar-transparent" id="main-navbar">
+        <div class="max-w-[1800px] mx-auto px-6 w-full flex justify-between items-center h-full">
+            
+            <div id="desktop-nav" class="w-full justify-center items-center">
+                <nav class="flex space-x-8">
+                    <a href="index.html" class="nav-link transition">Inicio</a>
+                    <a href="habitaciones.html" class="nav-link transition">Habitaciones</a>
+                    <a href="servicios.html" class="nav-link transition">Servicios</a>
+                    <a href="galeria.html" class="nav-link transition">Galería</a>
+                    <a href="experiencias.html" class="nav-link transition">Experiencia</a>
+                    <a href="#" onclick="irALittleHotelier()" class="nav-link transition">Reservar</a>
+                    <a href="contacto.html" class="nav-link transition">Contacto</a>
+                </nav>
+            </div>
+
+            <div id="mobile-nav-controls" class="w-full justify-between items-center h-full">
+                <div class="md:hidden w-8"></div> 
+                <div class="text-center">
+                    <a href="index.html" class="text-2xl font-serif tracking-wide mobile-logo-text font-bold">BAMBUVILLAS</a>
+                </div>
+                
+                <button id="hamburger-btn" onclick="toggleMenu()" class="hamburger-btn focus:outline-none mobile-logo-text">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="hidden bg-white absolute top-full left-0 w-full shadow-lg flex flex-col justify-center items-center py-10 z-40" id="mobile-menu">
+            <a href="index.html" class="nav-link text-lg mb-4">Inicio</a>
+            <a href="habitaciones.html" class="nav-link text-lg mb-4">Habitaciones</a>
+            <a href="experiencias.html" class="nav-link text-lg mb-4 text-gold font-bold">Experiencia</a>
+            <a href="servicios.html" class="nav-link text-lg mb-4">Servicios</a>
+            <a href="contacto.html" class="nav-link text-lg mb-4">Contacto</a>
+        </div>
+    </header>
+
+    <section class="dharma-hero">
+        <div class="max-w-3xl mx-auto animate-fade-in-up">
+            <h1 class="dharma-title font-serif">
+                Dharma <span class="cuisine-italic">Cuisine</span>
+            </h1>
+            <p class="text-gray-300 font-light text-sm md:text-base leading-relaxed max-w-xl mx-auto mb-8">
+                Una cocina de autor fresca, creativa y local, con una vista inigualable a las montañas.
+            </p>
+            <button onclick="scrollToMenu()" class="dharma-btn">
+                VER MENÚ
+            </button>
+        </div>
+    </section>
+
+    <div class="restaurant-image-container">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=90" alt="Restaurante Dharma" class="restaurant-img">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+    </div>
+
+    <section id="menu-section" class="py-20 px-6 bg-white">
+        <div class="max-w-5xl mx-auto text-center mb-16">
+            <span class="text-gold text-xs tracking-[0.3em] uppercase font-bold block mb-4">Experiencia Culinaria</span>
+            <h2 class="text-4xl font-serif text-gray-900 mb-6">Sabores de la Montaña</h2>
+            <p class="text-gray-600 font-light leading-relaxed">
+                ¡Descubre el sabor de la naturaleza! un ambiente diseñado para disfrutar cada momento.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Platillo Gourmet" class="rounded-lg shadow-xl w-full h-[500px] object-cover">
+            
+            <div class="space-y-8 text-left">
+                <div class="border-b border-gray-200 pb-6">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="text-xl font-serif text-gray-900">Ceviche de Mango y Camarón</h3>
+                        <span class="text-gold font-bold">$240</span>
+                    </div>
+                    <p class="text-sm text-gray-500 font-light">Camarón fresco, mango local, chile serrano y leche de tigre de coco.</p>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-6">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="text-xl font-serif text-gray-900">Pesca del Día a la Talla</h3>
+                        <span class="text-gold font-bold">$420</span>
+                    </div>
+                    <p class="text-sm text-gray-500 font-light">Filete fresco marinado en adobo de chiles secos, asado a las brasas.</p>
+                </div>
+
+                <div class="border-b border-gray-200 pb-6">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="text-xl font-serif text-gray-900">Tacos de Rib Eye</h3>
+                        <span class="text-gold font-bold">$380</span>
+                    </div>
+                    <p class="text-sm text-gray-500 font-light">Tortilla hecha a mano, costra de queso, aguacate y salsa martajada.</p>
+                </div>
+
+                <div class="mt-8">
+                    <button class="bg-black text-white px-8 py-3 text-xs tracking-widest uppercase hover:bg-gold transition">Descargar Menú Completo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a1a2a] text-white py-12 px-6 text-center text-sm font-light relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-8">
+                <h2 class="text-2xl font-serif mb-2">BAMBUVILLAS</h2>
+                
+            </div>
+            
+            <p class="opacity-60 text-xs">© 2025 Hotel Bambuvillas. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            
+            // ANIMACIÓN ICONO
+            const btn = document.getElementById('hamburger-btn');
+            btn.classList.toggle('open');
+        }
+        
+        function scrollToMenu() {
+            document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function irALittleHotelier() {
+            window.location.href = "https://www.littlehotelier.com/properties/PON_AQUI_TU_ID_DE_HOTEL";
+        }
+
+        // Efecto Scroll Navbar Desktop
+        window.addEventListener('scroll', function() {
+            if(window.innerWidth > 1150) {
+                const nav = document.getElementById('main-navbar');
+                const links = document.querySelectorAll('.nav-link');
+                
+                if(window.scrollY > 50) {
+                    nav.classList.remove('navbar-transparent');
+                    nav.classList.add('navbar-scrolled');
+                    links.forEach(link => { 
+                        if(!link.classList.contains('active')) link.style.color = '#333'; 
+                    });
+                } else {
+                    nav.classList.add('navbar-transparent');
+                    nav.classList.remove('navbar-scrolled');
+                    links.forEach(link => { 
+                        if(!link.classList.contains('active')) link.style.color = 'white'; 
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

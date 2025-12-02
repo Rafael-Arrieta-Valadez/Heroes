@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitaciones - Hotel BAMBUVILLAS</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; color: #333; margin: 0; padding: 0; background-color: #fdfbf7; }
+
+        h1, h2, h3, h4, h5, .font-serif { font-family: 'Playfair Display', serif; }
+        .text-gold { color: #a68b5b; }
+        .bg-gold { background-color: #a68b5b; }
+        .border-gold { border-color: #a68b5b; }
+
+        /* --- NAVBAR --- */
+        .navbar-transparent { background-color: transparent; padding: 20px 0; transition: all 0.4s ease; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .navbar-scrolled { background-color: rgba(255, 255, 255, 0.98); padding: 10px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-link { text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 600; position: relative; color: white; }
+        .nav-link:hover { color: #a68b5b !important; }
+        
+        /* Reglas PC */
+        @media (min-width: 1150px) {
+            #desktop-nav { display: flex; }
+            #mobile-nav-controls { display: none; }
+            .navbar-scrolled .nav-link { color: #333; }
+            .navbar-scrolled .logo-text { color: #333; }
+        }
+        
+        /* Reglas MÓVIL */
+        @media (max-width: 1149px) {
+            #desktop-nav { display: none; }
+            #mobile-nav-controls { display: flex; }
+            #main-navbar { 
+                background-color: white !important; 
+                padding: 10px 20px !important; 
+                box-shadow: 0 4px 10px rgba(0,0,0,0.08); 
+                height: 70px; 
+                display: flex; 
+                align-items: center; 
+                border-bottom: none; 
+            }
+            .nav-link { color: #333 !important; }
+            .logo-text { color: #333 !important; }
+        }
+
+        /* --- HERO --- */
+        .rooms-hero-wrapper { height: 60vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #000; }
+        .hero-bg-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('/imgs/amenidad.jpeg'); background-size: cover; background-position: center; z-index: 0; opacity: 0.8; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)); z-index: 1; }
+
+        /* --- TARJETAS --- */
+        .room-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease; display: flex; flex-direction: column; }
+        .room-image { height: 250px; width: 100%; object-fit: cover; }
+        .room-details { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .room-amenity { display: flex; align-items: center; font-size: 0.85rem; color: #666; margin-bottom: 8px; }
+        .room-amenity i, .room-amenity svg { margin-right: 10px; color: #a68b5b; width: 16px; }
+
+        /* --- MODALES --- */
+        .modal-container { position: fixed; inset: 0; z-index: 2000; display: none; justify-content: center; align-items: center; }
+        .modal-container.active { display: flex; animation: fadeInModal 0.3s forwards; }
+        .modal-overlay-bg { position: absolute; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
+        
+        .modal-content-box { position: relative; background: white; width: 95%; max-width: 900px; max-height: 90vh; overflow-y: auto; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); display: flex; flex-direction: column; md:flex-row; }
+        @media (min-width: 768px) { .modal-content-box { flex-direction: row; } }
+        .modal-left { background: #f8f5f2; padding: 2rem; width: 100%; border-right: 1px solid #e5e7eb; }
+        @media (min-width: 768px) { .modal-left { width: 40%; } }
+        .modal-right { padding: 2rem; width: 100%; }
+        @media (min-width: 768px) { .modal-right { width: 60%; } }
+
+        /* Modal Galería */
+        .gallery-content-box { position: relative; background: white; width: 90%; max-width: 1000px; max-height: 85vh; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 20px; overflow-y: auto; }
+        .gallery-img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; cursor: pointer; transition: transform 0.2s; }
+        .gallery-img:hover { transform: scale(1.02); }
+
+        .form-input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; font-family: 'Montserrat'; }
+        .btn-reserve { background: #a68b5b; color: white; width: 100%; padding: 15px; border-radius: 8px; font-weight: bold; text-transform: uppercase; cursor: pointer; border: none; transition: 0.3s; }
+        .btn-reserve:hover { background: #8c7a5b; }
+        
+        @keyframes fadeInModal { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="antialiased bg-gray-50">
+
+    <div id="booking-modal" class="modal-container">
+        <div class="modal-overlay-bg" onclick="closeBookingModal()"></div>
+        <div class="modal-content-box">
+            <span onclick="closeBookingModal()" class="absolute top-4 right-6 text-2xl cursor-pointer text-gray-500 hover:text-black z-50">&times;</span>
+            <div class="modal-left">
+                <h3 class="text-2xl font-serif mb-4 text-gray-800">Tu Selección</h3>
+                <h4 id="modal-room-name" class="text-xl font-bold text-gold mb-2">Cargando...</h4>
+                <p class="text-sm text-gray-600 mb-6" id="modal-room-desc">Descripción...</p>
+                <div class="border-t border-gray-300 pt-4 mt-4">
+                    <div class="flex justify-between mb-2 text-sm">
+                        <span>Precio por noche:</span>
+                        <span class="font-bold">$<span id="modal-price-night">0</span></span>
+                    </div>
+                    <div class="flex justify-between mb-2 text-sm">
+                        <span>Noches seleccionadas:</span>
+                        <span class="font-bold" id="modal-nights">1</span>
+                    </div>
+                    <div class="flex justify-between mt-4 text-xl font-serif font-bold text-gray-800">
+                        <span>Total Estimado:</span>
+                        <span>$<span id="modal-total">0</span> MXN</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-right">
+                <h3 class="text-2xl font-serif mb-6 text-gray-800">Datos de Reserva</h3>
+                <form id="reservation-form" onsubmit="sendReservation(event)">
+                    <input type="hidden" id="hidden-room-name" name="room_name">
+                    <label class="text-xs font-bold text-gray-500 uppercase">Fechas de Estancia</label>
+                    <div class="flex gap-2 mb-4">
+                        <input id="modal-checkin" name="checkin" class="form-input" placeholder="Llegada" required>
+                        <input id="modal-checkout" name="checkout" class="form-input" placeholder="Salida" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase">Nombre</label>
+                            <input type="text" name="name" class="form-input" placeholder="Tu nombre" required>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase">Apellido</label>
+                            <input type="text" name="lastname" class="form-input" placeholder="Tu apellido" required>
+                        </div>
+                    </div>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Email</label>
+                    <input type="email" name="email" class="form-input" placeholder="correo@ejemplo.com" required>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Teléfono</label>
+                    <input type="tel" name="phone" class="form-input" placeholder="+52 ..." required>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Método de Pago Preferido</label>
+                    <select name="payment_method" class="form-input bg-white">
+                        <option value="link">Enviar Link de Pago Seguro</option>
+                        <option value="transfer">Transferencia Bancaria</option>
+                        <option value="arrival">Pago al llegar </option>
+                    </select>
+                    <button type="submit" class="btn-reserve shadow-xl mt-2" id="btn-submit-reserva">SOLICITAR RESERVA</button>
+                    <p class="text-xs text-center text-gray-400 mt-3">Recibirás la confirmación y datos de pago en tu correo.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery-modal" class="modal-container">
+        <div class="modal-overlay-bg" onclick="closeGalleryModal()"></div>
+        <div class="gallery-content-box">
+            <div class="flex justify-between items-center p-5 border-b">
+                <h3 id="gallery-title" class="text-xl font-serif font-bold text-gray-800">Galería de Fotos</h3>
+                <span onclick="closeGalleryModal()" class="text-2xl cursor-pointer text-gray-500 hover:text-black">&times;</span>
+            </div>
+            <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+    </div>
+
+    <header class="fixed w-full z-50 top-0 left-0 transition-all duration-300 navbar-transparent" id="main-navbar">
+        <div class="max-w-[1800px] mx-auto px-6 w-full flex justify-between items-center h-full">
+            <div class="flex items-center"></div>
+
+            <div id="desktop-nav" class="w-full justify-center items-center">
+                <nav class="flex space-x-8">
+                    <a href="index.html" class="nav-link transition">Inicio</a>
+                    <a href="#" class="nav-link transition text-gold font-bold">Habitaciones</a>
+                    <a href="experiencias.html" class="nav-link transition">Experiencias</a>
+                    <a href="restaurante.html" class="nav-link transition">Restaurante</a>
+                    <a href="servicios.html" class="nav-link transition">Servicios</a>
+                    <a href="galeria.html" class="nav-link transition">Galería</a>
+                    <a href="contacto.html" class="nav-link transition">Contacto</a>
+                </nav>
+            </div>
+
+            <div id="mobile-nav-controls" class="w-full justify-between items-center h-full">
+                <div class="text-center">
+                    <a href="index.html" class="text-2xl font-serif text-gray-800 tracking-wide logo-text">BAMBUVILLAS</a>
+                </div>
+                <button id="hamburger-btn" onclick="toggleMenu()" class="hamburger-btn focus:outline-none text-gray-800 p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="hidden bg-white absolute top-full left-0 w-full shadow-xl flex flex-col justify-center items-center py-6 z-40 border-t border-gray-100" id="mobile-menu">
+            <a href="index.html" class="nav-link text-gray-800 mb-6 text-sm tracking-widest hover:text-gold" onclick="toggleMenu()">Inicio</a>
+            <a href="#" class="nav-link text-gold font-bold mb-6 text-sm tracking-widest" onclick="toggleMenu()">Habitaciones</a>
+            <a href="experiencias.html" class="nav-link text-gray-800 mb-6 text-sm tracking-widest hover:text-gold" onclick="toggleMenu()">Experiencias</a>
+            <a href="restaurante.html" class="nav-link text-gray-800 mb-6 text-sm tracking-widest hover:text-gold" onclick="toggleMenu()">Restaurante</a>
+            <a href="servicios.html" class="nav-link text-gray-800 mb-6 text-sm tracking-widest hover:text-gold" onclick="toggleMenu()">Servicios</a>
+            <a href="galeria.html" class="nav-link text-gray-800 mb-6 text-sm tracking-widest hover:text-gold" onclick="toggleMenu()">Galería</a>
+            <a href="contacto.html" class="nav-link text-gray-800 text-sm tracking-widest hover:text-gold" onclick="toggleMenu()">Contacto</a>
+        </div>
+    </header>
+
+    <div class="rooms-hero-wrapper mb-16">
+        <div class="hero-bg-image"></div>
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl">
+            <span class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-3 font-bold">Nuestro Alojamiento</span>
+            <h1 class="text-4xl md:text-7xl text-white font-serif mb-4 leading-tight drop-shadow-2xl">Nuestras Habitaciones</h1>
+        </div>
+    </div>
+
+    <section class="py-12 bg-gray-50 relative z-10 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+                
+                <div class="room-card">
+                    <img src="/imgs/sencillo.jpeg" class="room-image" alt="Habitación Sencilla">
+                    <div class="room-details">
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-serif text-gray-800">Bambu Room Sencilla</h2>
+                            <span class="text-gold font-bold text-lg">.<span class="text-xs text-gray-500">.</span></span>
+                        </div>
+                       
+                        
+                        <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
+                            <div class="room-amenity"><i data-lucide="wifi"></i> Wi-Fi</div>
+                            <div class="room-amenity"><i data-lucide="wine"></i> Mini bar</div>
+                            <div class="room-amenity"><i data-lucide="fan"></i> Ventilador</div>
+                            <div class="room-amenity"><i data-lucide="coffee"></i> Cafetera</div>
+                            <div class="room-amenity"><i data-lucide="wind"></i> Secadora</div>
+                            <div class="room-amenity"><i data-lucide="briefcase"></i> Zona Trabajo</div>
+                        </div>
+                        
+                        <div class="flex gap-2 mt-auto">
+                            <button onclick="openGallery('sencilla')" class="w-1/3 border border-gold text-gold py-3 rounded-full font-bold uppercase text-xs hover:bg-gold hover:text-white transition">
+                                <i class="fas fa-camera mr-1"></i> Fotos
+                            </button>
+                            <button onclick="openBookingModal('Habitación Sencilla', 3500, 'Ideal para parejas.')" class="w-2/3 bg-gold text-white py-3 rounded-full font-bold uppercase text-xs hover:bg-[#8c7a5b] transition shadow-md">
+                                Reservar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <img src="/imgs/CAMAS.jpeg" class="room-image" alt="Habitación Doble">
+                    <div class="room-details">
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-serif text-gray-800">Bambu Room Doble</h2>
+                            <span class="text-gold font-bold text-lg">.<span class="text-xs text-gray-500">.</span></span>
+                        </div>
+     
+                        <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
+                            <div class="room-amenity"><i data-lucide="wifi"></i> Wi-Fi</div>
+                            <div class="room-amenity"><i data-lucide="wine"></i> Mini bar</div>
+                            <div class="room-amenity"><i data-lucide="fan"></i> Ventilador</div>
+                            <div class="room-amenity"><i data-lucide="coffee"></i> Cafetera</div>
+                            <div class="room-amenity"><i data-lucide="wind"></i> Secadora</div>
+                            <div class="room-amenity"><i data-lucide="briefcase"></i> Zona Trabajo</div>
+                        </div>
+                        <div class="flex gap-2 mt-auto">
+                            <button onclick="openGallery('doble')" class="w-1/3 border border-gold text-gold py-3 rounded-full font-bold uppercase text-xs hover:bg-gold hover:text-white transition">
+                                <i class="fas fa-camera mr-1"></i> Fotos
+                            </button>
+                            <button onclick="openBookingModal('Habitación Doble', 5000, 'Perfecta para Amigos y mas, cerca de la piscina.')" class="w-2/3 bg-gold text-white py-3 rounded-full font-bold uppercase text-xs hover:bg-[#8c7a5b] transition shadow-md">
+                                Reservar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <img src="/imgs/loft1.jpeg" class="room-image" alt="Villa Selva">
+                    <div class="room-details">
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-serif text-gray-800">Bambu Loft</h2>
+                            <span class="text-gold font-bold text-lg">.<span class="text-xs text-gray-500">.</span></span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
+                            <div class="room-amenity"><i data-lucide="wifi"></i> Wi-Fi</div>
+                            <div class="room-amenity"><i data-lucide="wine"></i> Mini bar</div>
+                            <div class="room-amenity"><i data-lucide="fan"></i> Ventilador</div>
+                            <div class="room-amenity"><i data-lucide="coffee"></i> Cafetera</div>
+                            <div class="room-amenity"><i data-lucide="wind"></i> Secadora</div>
+                            <div class="room-amenity"><i data-lucide="briefcase"></i> Zona Trabajo</div>
+                        </div>
+                        <div class="flex gap-2 mt-auto">
+                            <button onclick="openGallery('loft')" class="w-1/3 border border-gold text-gold py-3 rounded-full font-bold uppercase text-xs hover:bg-gold hover:text-white transition">
+                                <i class="fas fa-camera mr-1"></i> Fotos
+                            </button>
+                            <button onclick="openBookingModal('Bambu Loft', 6000, 'La experiencia más exclusiva de Bambuvillas.')" class="w-2/3 bg-gold text-white py-3 rounded-full font-bold uppercase text-xs hover:bg-[#8c7a5b] transition shadow-md">
+                                Reservar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=2070" class="room-image" alt="Master Suite">
+                    <div class="room-details">
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-serif text-gray-800">Bambu Loft Doble</h2>
+                            <span class="text-gold font-bold text-lg">.</span><span class="text-xs text-gray-500">.</span></span>
+                        </div>
+                    
+                        <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
+                            <div class="room-amenity"><i data-lucide="wifi"></i> Wi-Fi</div>
+                            <div class="room-amenity"><i data-lucide="wine"></i> Mini bar</div>
+                            <div class="room-amenity"><i data-lucide="fan"></i> Ventilador</div>
+                            <div class="room-amenity"><i data-lucide="coffee"></i> Cafetera</div>
+                            <div class="room-amenity"><i data-lucide="wind"></i> Secadora</div>
+                            <div class="room-amenity"><i data-lucide="briefcase"></i> Zona Trabajo</div>
+                        </div>
+                        <div class="flex gap-2 mt-auto">
+                            <button onclick="openGallery('master')" class="w-1/3 border border-gold text-gold py-3 rounded-full font-bold uppercase text-xs hover:bg-gold hover:text-white transition">
+                                <i class="fas fa-camera mr-1"></i> Fotos
+                            </button>
+                            <button onclick="openBookingModal('Bambu Loft Doble', 8000,'La experiencia más exclusiva de Bambuvillas Doble' )" class="w-2/3 bg-gold text-white py-3 rounded-full font-bold uppercase text-xs hover:bg-[#8c7a5b] transition shadow-md">
+                                Reservar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a1a2a] text-white py-8 text-center text-xs opacity-80 relative z-10">
+        <p>© 2025 Hotel Bambuvillas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+        // --- DATOS DE LAS GALERÍAS (Rutas Locales) ---
+        const roomGalleries = {
+            'sencilla': [
+                '/imgs/s1.jpeg',
+                '/imgs/s2.jpeg',
+                '/imgs/s4.jpeg',
+                '/imgs/s5.jpeg',
+                '/imgs/s3.jpeg'
+            ],
+            'doble': [
+                '/imgs/CAMAS.jpeg',
+                '/imgs/doble1.jpeg',
+                '/imgs/doble2.jpeg',
+                '/imgs/doble4.jpeg'
+            ],
+            'loft': [
+                '/imgs/loft2.jpeg',
+                '/imgs/loft3.jpeg',
+                '/imgs/loft1.jpeg',
+                '/imgs/loft4.jpeg'
+            ],
+            'master': [
+                '/imgs/master1.jpg',
+                '/imgs/master2.jpg',
+                '/imgs/master3.jpg',
+                '/imgs/master4.jpg'
+            ]
+        };
+
+        // --- LÓGICA DE GALERÍA ---
+        function openGallery(roomKey) {
+            const grid = document.getElementById('gallery-grid');
+            const title = document.getElementById('gallery-title');
+            grid.innerHTML = ''; 
+            
+            let roomName = "";
+            if(roomKey === 'sencilla') roomName = "Bambu Room Sencilla";
+            if(roomKey === 'doble') roomName = "Bambu Room Doble";
+            if(roomKey === 'loft') roomName = "Bambu Loft";
+            if(roomKey === 'master') roomName = "Bambu Master Suite";
+            
+            title.innerText = "Galería: " + roomName;
+
+            const images = roomGalleries[roomKey];
+            
+            if(images && images.length > 0) {
+                images.forEach(src => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.className = 'gallery-img';
+                    img.alt = 'Foto de ' + roomName;
+                    
+                    img.onerror = function() { 
+                        console.error("No se encontró la imagen:", src); 
+                        this.style.display = 'none'; 
+                    };
+
+                    grid.appendChild(img);
+                });
+            } else {
+                grid.innerHTML = '<p class="p-5 text-gray-500 text-center w-full">No hay fotos disponibles por el momento.</p>';
+            }
+            document.getElementById('gallery-modal').classList.add('active');
+        }
+
+        function closeGalleryModal() {
+            document.getElementById('gallery-modal').classList.remove('active');
+        }
+
+        // --- LÓGICA DE RESERVA Y SCROLL ---
+        let currentPrice = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('adults') && params.has('checkin')) {
+                const adults = parseInt(params.get('adults'));
+                const checkin = decodeURIComponent(params.get('checkin'));
+                const checkout = decodeURIComponent(params.get('checkout'));
+
+                document.getElementById('modal-checkin').value = checkin;
+                document.getElementById('modal-checkout').value = checkout;
+                
+                if(fpCheckin && fpCheckout) {
+                    fpCheckin.setDate(checkin);
+                    fpCheckout.setDate(checkout);
+                }
+
+                if (adults <= 2) {
+                    openBookingModal('Habitación Sencilla', 3500, 'Ideal para parejas, incluye desayuno.');
+                } else if (adults <= 4) {
+                    openBookingModal('Habitación Doble', 5000, 'Perfecta para familias, cerca de la piscina.');
+                } else {
+                    openBookingModal('Bambu Loft', 6500, 'La experiencia más exclusiva para grupos.');
+                }
+                setTimeout(updateTotal, 500); 
+            }
+        });
+
+        function openBookingModal(name, price, desc) {
+            currentPrice = price;
+            document.getElementById('modal-room-name').innerText = name;
+            document.getElementById('hidden-room-name').value = name;
+            document.getElementById('modal-price-night').innerText = price.toLocaleString();
+            document.getElementById('modal-room-desc').innerText = desc;
+            updateTotal(); 
+            document.getElementById('booking-modal').classList.add('active');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.remove('active');
+        }
+
+        const checkinInput = document.getElementById("modal-checkin");
+        const checkoutInput = document.getElementById("modal-checkout");
+
+        const fpCheckout = flatpickr(checkoutInput, {
+            locale: "es",
+            minDate: "today",
+            onChange: function(selectedDates) { updateTotal(); }
+        });
+
+        const fpCheckin = flatpickr(checkinInput, {
+            locale: "es",
+            minDate: "today",
+            onChange: function(selectedDates) {
+                if (selectedDates.length > 0) {
+                    fpCheckout.set('minDate', selectedDates[0].fp_incr(1));
+                    fpCheckout.open();
+                }
+                updateTotal();
+            }
+        });
+
+        function updateTotal() {
+            const date1 = fpCheckin.selectedDates[0];
+            const date2 = fpCheckout.selectedDates[0];
+            
+            if (date1 && date2) {
+                const diffTime = Math.abs(date2 - date1);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                document.getElementById('modal-nights').innerText = diffDays;
+                document.getElementById('modal-total').innerText = (diffDays * currentPrice).toLocaleString();
+            } else {
+                document.getElementById('modal-nights').innerText = "1";
+                document.getElementById('modal-total').innerText = currentPrice.toLocaleString();
+            }
+        }
+
+        function sendReservation(e) {
+            e.preventDefault(); 
+            const room = document.getElementById('hidden-room-name').value;
+            const checkin = document.getElementById('modal-checkin').value;
+            const checkout = document.getElementById('modal-checkout').value;
+            const total = document.getElementById('modal-total').innerText;
+            const form = document.getElementById('reservation-form');
+            const name = form.querySelector('input[name="name"]').value;
+            const lastname = form.querySelector('input[name="lastname"]').value;
+            const payment = form.querySelector('select[name="payment_method"]').value;
+
+            if(!name || !lastname || !checkin || !checkout) {
+                alert("Por favor completa los campos obligatorios.");
+                return;
+            }
+
+            let texto = `👋 Hola *Hotel Bambuvillas*, deseo realizar una reserva:\n\n` +
+                        `🏨 *Habitación:* ${room}\n` +
+                        `📅 *Fechas:* ${checkin} al ${checkout}\n` +
+                        `💰 *Total:* $${total} MXN\n\n` +
+                        `👤 *Cliente:* ${name} ${lastname}\n` +
+                        `💳 *Pago:* ${payment}\n\n` +
+                        `_Quedo en espera de confirmación._`;
+
+            let textoCodificado = encodeURIComponent(texto);
+            const telefonoHotel = "525669183132"; 
+            const url = `https://wa.me/${telefonoHotel}?text=${textoCodificado}`;
+            window.open(url, '_blank');
+            closeBookingModal();
+        }
+
+        // Scroll Logic: Solo afecta a Desktop, en móvil se mantiene blanco
+        window.addEventListener('scroll', function() {
+            if(window.innerWidth > 1150) {
+                const nav = document.getElementById('main-navbar');
+                const links = document.querySelectorAll('.nav-link');
+                const logoTexts = document.querySelectorAll('.logo-text');
+                if(window.scrollY > 50) {
+                    nav.classList.remove('navbar-transparent'); nav.classList.add('navbar-scrolled');
+                    links.forEach(l => {l.classList.remove('text-white'); l.classList.add('text-gray-900')});
+                    logoTexts.forEach(l => {l.classList.remove('text-white'); l.classList.add('text-gray-900')});
+                } else {
+                    nav.classList.add('navbar-transparent'); nav.classList.remove('navbar-scrolled');
+                    links.forEach(l => {l.classList.add('text-white'); l.classList.remove('text-gray-900')});
+                    logoTexts.forEach(l => {l.classList.add('text-white'); l.classList.remove('text-gray-900')});
+                }
+            }
+        });
+    </script>
+</body>
+</html>
